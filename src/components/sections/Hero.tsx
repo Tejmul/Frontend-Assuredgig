@@ -17,14 +17,14 @@ function HeroVideoDialogDemo() {
           className="block dark:hidden w-full"
           animationStyle="from-center"
           videoSrc="/Video-975.mp4"
-          thumbnailSrc="https://startup-template-sage.vercel.app/hero-light.png"
+          thumbnailSrc="/thumbnail.png"
           thumbnailAlt="Hero Video"
         />
         <HeroVideoDialog
           className="hidden dark:block w-full"
           animationStyle="from-center"
           videoSrc="/Video-975.mp4"
-          thumbnailSrc="https://startup-template-sage.vercel.app/hero-dark.png"
+          thumbnailSrc="/thumbnail.png"
           thumbnailAlt="Hero Video"
         />
       </div>

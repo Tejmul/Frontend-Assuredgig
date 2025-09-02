@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback} from 'react';
 import { motion } from 'framer-motion';
 import { 
   FileText, Calendar, MessageSquare, CheckCircle2, Target, Award, Activity, 
@@ -381,7 +381,7 @@ export default function ContractDetailPage() {
   }, [mounted, isLoading, isAuthenticated, navigate]);
 
   // Function to load all contract data
-  const loadContractData = async () => {
+  const loadContractData = useCallback(async () => {
     try {
       setLoading(true);
       setError('');
@@ -410,14 +410,14 @@ export default function ContractDetailPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [contractId]);
 
   // Load contract and history on mount
   useEffect(() => {
     if (isAuthenticated() && contractId) {
       loadContractData();
     }
-  }, [isAuthenticated, contractId]);
+  }, [isAuthenticated, contractId, loadContractData]);
 
   const handleContractAction = async (action: 'accept' | 'reject' | 'complete') => {
     if (!contract) return;
