@@ -25,6 +25,7 @@ import { useAuthContext } from '@/context/AuthContext';
 const publicNavItems = [
   {name: 'Home', path: '/'},
   { name: 'Gigs', path: '/gigs' },
+  { name: 'Portfolios', path: '/portfolios' },
   { name: 'Contact', path: '/contact' },
 ];
 
