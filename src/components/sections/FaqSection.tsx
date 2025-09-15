@@ -85,7 +85,7 @@ export default function FaqSection() {
       </div>
 
       <p className={cn("mt-12 text-sm text-center", theme === 'dark' ? 'text-gray-500' : 'text-gray-600')}>
-        Still have questions? Email us at <a href="mailto:support@acme.ai" className="underline hover:text-primary">assuredgig@gmail.com</a>
+        Still have questions? Email us at <a href="mailto:assuredgig@gmail.com" className="underline hover:text-primary">assuredgig@gmail.com</a>
       </p>
     </section>
   );

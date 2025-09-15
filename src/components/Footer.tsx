@@ -43,8 +43,7 @@ export default function Footer() {
             <h4 className={`font-semibold mb-2 ${theme === 'dark' ? 'text-white' : 'text-gray-800'}`}>Product</h4>
             <ul className="space-y-1">
               <li><Link href="/gigs" className="hover:underline">Gigs</Link></li>
-              <li><Link href="/contracts" className="hover:underline">Contracts</Link></li>
-              <li><Link href="/portfolio" className="hover:underline">Portfolio</Link></li>
+              <li><Link href="/portfolios" className="hover:underline">Portfolios</Link></li>
               {/* <li><Link href="/dashboard" className="hover:underline">Dashboard</Link></li> */}
             </ul>
           </div>
@@ -64,8 +63,7 @@ export default function Footer() {
           <div>
             <h4 className={`font-semibold mb-2 ${theme === 'dark' ? 'text-white' : 'text-gray-800'}`}>Resources</h4>
             <ul className="space-y-1">
-              <li><Link href="/contact" className="hover:underline">Support</Link></li>
-              <li><Link href="/contact" className="hover:underline">Contact</Link></li>
+              <li><Link href="/contact" className="hover:underline">Contact & Support</Link></li>
               <li><Link href="/contact" className="hover:underline">FAQs</Link></li>
               <li><Link href="/contact" className="hover:underline">Terms & Policies</Link></li>
             </ul>
