@@ -9,6 +9,9 @@ import { useAuthContext } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 import HeroVideoDialog from "@/components/magicui/hero-video-dialog";
 
+const YOUTUBE_HERO_URL =
+  "https://youtu.be/vrAyEqe8Yps?si=n-t59PrWlvW4s0WF";
+
 function HeroVideoDialogDemo() {
   return (
     <div className="relative w-full flex justify-center my-8">
@@ -16,16 +19,16 @@ function HeroVideoDialogDemo() {
         <HeroVideoDialog
           className="block dark:hidden w-full"
           animationStyle="from-center"
-          videoSrc="/Video-975.mp4"
+          videoSrc={YOUTUBE_HERO_URL}
           thumbnailSrc="/thumbnail.png"
-          thumbnailAlt="Hero Video"
+          thumbnailAlt="Assured Gig hero video"
         />
         <HeroVideoDialog
           className="hidden dark:block w-full"
           animationStyle="from-center"
-          videoSrc="/Video-975.mp4"
+          videoSrc={YOUTUBE_HERO_URL}
           thumbnailSrc="/thumbnail.png"
-          thumbnailAlt="Hero Video"
+          thumbnailAlt="Assured Gig hero video"
         />
       </div>
     </div>
