@@ -30,11 +30,10 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# Environment / secrets — never commit real credentials
-# (commit only `.env.example` as a documented template)
+# Environment / secrets — never commit (includes any example/local copies)
 .env
 .env.*
-!.env.example
+.env.example
 
 # vercel
 .vercel
