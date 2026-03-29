@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Github, Linkedin, Twitter, Mail, Menu, X } from 'lucide-react';
+import { Mail, Menu, X } from 'lucide-react';
+import { FaGithub, FaLinkedin, FaXTwitter } from 'react-icons/fa6';
 import { Button } from "@/components/ui/button";
 import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
@@ -159,9 +160,9 @@ export default function MainLayout({ children }: MainLayoutProps) {
           <div>
             <h4 className="text-sm font-semibold mb-4">Connect</h4>
             <div className="flex space-x-4">
-              <a href="#" className="text-gray-400 hover:text-accent"><Github className="w-5 h-5" /></a>
-              <a href="#" className="text-gray-400 hover:text-accent"><Linkedin className="w-5 h-5" /></a>
-              <a href="#" className="text-gray-400 hover:text-accent"><Twitter className="w-5 h-5" /></a>
+              <a href="#" className="text-gray-400 hover:text-accent"><FaGithub className="w-5 h-5" /></a>
+              <a href="#" className="text-gray-400 hover:text-accent"><FaLinkedin className="w-5 h-5" /></a>
+              <a href="#" className="text-gray-400 hover:text-accent"><FaXTwitter className="w-5 h-5" /></a>
               <a href="#" className="text-gray-400 hover:text-accent"><Mail className="w-5 h-5" /></a>
             </div>
           </div>
