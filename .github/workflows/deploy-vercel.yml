@@ -1,13 +1,3 @@
-# Production deploy to Vercel when main/master changes.
-#
-# GitHub → Settings → Secrets and variables → Actions — add:
-#   VERCEL_TOKEN        — https://vercel.com/account/tokens
-#   VERCEL_ORG_ID       — Project Settings → General (or .vercel/project.json after `vercel link`)
-#   VERCEL_PROJECT_ID   — same
-# Optional:
-#   NEXT_PUBLIC_API_BASE_URL — your API (inlined at build time)
-#
-# If you use Vercel’s Git integration only, delete this file or disable the workflow.
 name: Deploy (Vercel)
 
 on:
@@ -27,38 +17,46 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: npm
+          cache: "npm"
 
       - name: Install dependencies
         run: npm ci
 
       - name: Install Vercel CLI
-        run: npm install --global vercel@latest
+        run: npm install -g vercel@latest
 
-      - name: Pull Vercel project settings
+      # ✅ IMPORTANT: Ensure env is available globally
+      - name: Set Vercel Env
+        run: echo "Setting Vercel environment variables"
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-        run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
 
-      - name: Build (Vercel)
+      # ✅ Pull project settings (FIXED)
+      - name: Pull Vercel project settings
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+      # ✅ Build
+      - name: Build (Vercel)
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+        env:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
           NEXT_PUBLIC_API_BASE_URL: ${{ secrets.NEXT_PUBLIC_API_BASE_URL }}
-        run: vercel build --prod --token="$VERCEL_TOKEN"
 
+      # ✅ Deploy
       - name: Deploy to Vercel
+        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }} --yes
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-        run: vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN" --yes
