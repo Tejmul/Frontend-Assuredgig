@@ -1,5 +1,6 @@
 # 🚀 Assured Gig MVP - Beginner's Guide
 
+
 ## 📖 What is This Project?
 
 Assured Gig MVP is a web application that helps people find and manage gig work opportunities. Think of it like a digital marketplace where people can find temporary jobs or "gigs" and manage their work.
