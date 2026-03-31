@@ -35,12 +35,17 @@ npm install
 ```
 
 ### 3. Set Up Environment
-Create a new file called `.env` in the project root and add these lines:
-```env
-# Database connection
-DATABASE_URL="your-database-url"
+Create a new file called `.env.local` (or `.env`) in the project root. **Required for API calls:**
 
-# Security settings
+```env
+# Backend API (must match your server; default in code is localhost:8000)
+NEXT_PUBLIC_API_BASE_URL="http://localhost:8000/api/v1/"
+```
+
+Optional if you use a separate database or add NextAuth later:
+
+```env
+DATABASE_URL="your-database-url"
 NEXTAUTH_SECRET="your-nextauth-secret"
 NEXTAUTH_URL="http://localhost:3000"
 ```
@@ -53,27 +58,44 @@ npm run dev
 
 Now open your browser and go to: http://localhost:3000
 
+## 📚 Architecture and developer documentation
+
+For diagrams, data flow, route maps, and API usage, see the **[docs](./docs/README.md)** folder:
+
+- **[Architecture](./docs/ARCHITECTURE.md)** — system context, Mermaid diagrams, auth and HTTP layers
+- **[Routes and API](./docs/ROUTES_AND_API.md)** — every app route and REST/WebSocket path the UI calls
+- **[Developer guide](./docs/DEVELOPER_GUIDE.md)** — environment variables, `'use client'`, adding pages, Axios usage
+
 ## 📁 Understanding the Project Structure
 
 Here's what each folder in the project does:
 
 ```
 src/
-├── app/              # Contains all the pages of your website
-│   ├── page.tsx     # The main homepage
-│   └── layout.tsx   # The main layout that wraps all pages
+├── app/                    # Next.js App Router: pages, layouts, route segments
+│   ├── layout.tsx          # Root layout (providers, footer, scroll progress)
+│   ├── page.tsx            # Homepage
+│   ├── auth/               # Login, register, forgot password
+│   ├── gigs/               # Gig listing, detail, apply, applications
+│   ├── portfolios/         # Portfolio CRUD and public views
+│   ├── contract/           # Contracts, drafts, milestones
+│   ├── chat/               # Chat list and room (WebSocket)
+│   ├── dashboard/          # Client / freelancer dashboards
+│   └── …                   # profile, contact, jobs, meetings, etc.
 │
-├── components/       # Reusable pieces of UI (like buttons, forms)
-│   ├── ui/          # Basic UI components
-│   └── shared/      # Components used across multiple pages
+├── components/
+│   ├── ui/                 # Radix-based primitives (button, dialog, …)
+│   ├── layout/             # Navbar, MainLayout
+│   ├── sections/           # Landing page sections (Hero, FAQ, …)
+│   ├── magicui/            # Marketing / motion components
+│   └── auth/               # AuthWrapper and feature components
 │
-├── context/         # Manages global state (like user login status)
-│
-├── hooks/           # Custom React hooks for reusable logic
-│
-├── lib/             # Helper functions and utilities
-│
-└── registry/        # Component styles and configurations
+├── context/                # Theme, Auth (JWT session), Toast
+├── hooks/                  # e.g. useWebSocket for chat
+├── lib/                    # axios instance, utils, mockData
+└── registry/               # Example / demo registry components
+
+docs/                       # Architecture diagrams and guides (see link above)
 ```
 
 ## 🎨 Key Technologies Explained
@@ -93,9 +115,8 @@ src/
 - Why we use it: Makes styling easier with pre-built classes
 - [Learn More](https://tailwindcss.com/docs/installation)
 
-### 4. Prisma
-- What it is: A tool for working with databases
-- Why we use it: Makes database operations simpler
+### 4. Prisma (optional dependency)
+- Prisma is listed in `package.json` but **this frontend repo does not include a schema or database access code**. The live app talks to a **remote REST API** via Axios. Prisma may be used in a separate backend or reserved for future work.
 - [Learn More](https://www.prisma.io/docs/getting-started)
 
 ## 🔑 Main Features
@@ -157,7 +178,7 @@ npm run lint
 ### For Intermediate Developers
 - [Next.js Documentation](https://nextjs.org/docs)
 - [Tailwind CSS Documentation](https://tailwindcss.com/docs)
-- [Prisma Documentation](https://www.prisma.io/docs)
+- [Assured Gig docs: Architecture](./docs/ARCHITECTURE.md)
 
 ## 🤝 How to Contribute
 
