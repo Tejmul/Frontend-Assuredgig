@@ -55,7 +55,6 @@ NEXTAUTH_URL="http://localhost:3000"
 # Start the development server
 npm run dev
 ```
-
 Now open your browser and go to: http://localhost:3000
 
 ## 📚 Architecture and developer documentation
