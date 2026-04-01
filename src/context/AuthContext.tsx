@@ -92,8 +92,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const response = await axiosInstance.post('/users/register/', payload);
       const result = response.data;
       if (typeof window !== 'undefined') {
-        localStorage.setItem('accessToken', result.access);
-        localStorage.setItem('refreshToken', result.refresh);
+        localStorage.setItem('access', result.access);
+        localStorage.setItem('refresh', result.refresh);
       }
       await fetchUserProfile();
     } catch (error: any) {
@@ -106,8 +106,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const response = await axiosInstance.post('/users/login/', data);
       const result = response.data;
       if (typeof window !== 'undefined') {
-        localStorage.setItem('accessToken', result.access);
-        localStorage.setItem('refreshToken', result.refresh);
+        localStorage.setItem('access', result.access);
+        localStorage.setItem('refresh', result.refresh);
       }
       await fetchUserProfile();
     } catch (error: any) {
@@ -118,8 +118,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const logout = () => {
     // Only run on client side
     if (typeof window !== 'undefined') {
-      localStorage.removeItem('accessToken');
-      localStorage.removeItem('refreshToken');
+      localStorage.removeItem('access');
+      localStorage.removeItem('refresh');
     }
     setUser(null);
     setIsLoading(false);
@@ -149,7 +149,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (typeof window === 'undefined') {
       return false; // Return false during SSR
     }
-    const token = localStorage.getItem('accessToken');
+    const token = localStorage.getItem('access');
     // Only check for token existence, not user object
     // User object will be loaded asynchronously if token exists
     return !!token;
@@ -162,7 +162,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    const token = localStorage.getItem('accessToken');
+    const token = localStorage.getItem('access');
     if (token) {
       // If token exists, try to fetch user profile
       fetchUserProfile();

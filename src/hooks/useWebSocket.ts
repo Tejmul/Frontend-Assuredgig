@@ -32,7 +32,7 @@ export function useWebSocket({ roomSlug, onMessage, onError }: UseWebSocketProps
     setIsConnecting(true);
     
     // Get the access token from localStorage
-    const token = localStorage.getItem('accessToken');
+    const token = localStorage.getItem('access');
     if (!token) {
       onError?.('No authentication token found');
       return;
