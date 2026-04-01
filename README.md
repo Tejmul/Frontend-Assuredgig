@@ -49,7 +49,6 @@ DATABASE_URL="your-database-url"
 NEXTAUTH_SECRET="your-nextauth-secret"
 NEXTAUTH_URL="http://localhost:3000"
 ```
-
 ### 4. Start the Development Server
 ```bash
 # Start the development server
