@@ -33,7 +33,6 @@ cd assured-gig-mvp
 # Install all the required packages
 npm install
 ```
-
 ### 3. Set Up Environment
 Create a new file called `.env.local` (or `.env`) in the project root. **Required for API calls:**
 
