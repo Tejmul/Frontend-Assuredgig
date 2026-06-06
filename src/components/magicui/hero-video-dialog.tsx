@@ -98,9 +98,10 @@ export default function HeroVideoDialog({
   const selectedAnimation = animationVariants[animationStyle];
   const youtubeId = getYouTubeVideoId(videoSrc);
   const thumbnail =
-    youtubeId != null
+    thumbnailSrc ||
+    (youtubeId != null
       ? `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`
-      : thumbnailSrc;
+      : "");
 
   return (
     <div className={cn("relative", className)}>
@@ -110,9 +111,13 @@ export default function HeroVideoDialog({
       >
         <div className="relative h-[400px] w-[600px] overflow-hidden rounded-md">
           <img
-        src={thumbnail}
-        alt={thumbnailAlt}
-        className="absolute h-full w-full object-cover transition-all duration-200 ease-out group-hover:brightness-[0.8]"
+            src={thumbnail}
+            alt={thumbnailAlt}
+            width={600}
+            height={400}
+            loading="lazy"
+            decoding="async"
+            className="absolute h-full w-full object-cover transition-all duration-200 ease-out group-hover:brightness-[0.8]"
           />
         </div>
         <div className="absolute inset-0 flex scale-[0.9] items-center justify-center rounded-2xl transition-all duration-200 ease-out group-hover:scale-100">

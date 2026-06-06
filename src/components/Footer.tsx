@@ -4,17 +4,8 @@ import Link from 'next/link';
 import { useTheme } from '@/context/ThemeContext';
 import { FaTwitter, FaInstagram, FaYoutube, FaLinkedin, FaDiscord } from 'react-icons/fa';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
-
 export default function Footer() {
   const { theme } = useTheme();
-  const [hasMounted, setHasMounted] = useState(false);
-
-  useEffect(() => {
-    setHasMounted(true);
-  }, []);
-
-  if (!hasMounted) return null;
 
   return (
     <section className={`py-12 ${theme === 'dark' ? 'bg-black border-gray-800 text-gray-400' : 'bg-gray-100 border-gray-300 text-gray-600'} border-t`}>
@@ -40,7 +31,7 @@ export default function Footer() {
 
           {/* Product Links */}
           <div>
-            <h4 className={`font-semibold mb-2 ${theme === 'dark' ? 'text-white' : 'text-gray-800'}`}>Product</h4>
+            <h3 className={`font-semibold mb-2 ${theme === 'dark' ? 'text-white' : 'text-gray-800'}`}>Product</h3>
             <ul className="space-y-1">
               <li><Link href="/gigs" className="hover:underline">Gigs</Link></li>
               <li><Link href="/portfolios" className="hover:underline">Portfolios</Link></li>
@@ -50,7 +41,7 @@ export default function Footer() {
 
           {/* Company Links */}
           <div>
-            <h4 className={`font-semibold mb-2 ${theme === 'dark' ? 'text-white' : 'text-gray-800'}`}>Company</h4>
+            <h3 className={`font-semibold mb-2 ${theme === 'dark' ? 'text-white' : 'text-gray-800'}`}>Company</h3>
             <ul className="space-y-1">
               <li><Link href="/contact" className="hover:underline">About Us</Link></li>
               <li><Link href="/contact" className="hover:underline">Careers</Link></li>
@@ -61,7 +52,7 @@ export default function Footer() {
 
           {/* Resources Links */}
           <div>
-            <h4 className={`font-semibold mb-2 ${theme === 'dark' ? 'text-white' : 'text-gray-800'}`}>Resources</h4>
+            <h3 className={`font-semibold mb-2 ${theme === 'dark' ? 'text-white' : 'text-gray-800'}`}>Resources</h3>
             <ul className="space-y-1">
               <li><Link href="/contact" className="hover:underline">Contact & Support</Link></li>
               <li><Link href="/contact" className="hover:underline">FAQs</Link></li>
@@ -71,7 +62,7 @@ export default function Footer() {
 
           {/* Social Links */}
           <div>
-            <h4 className={`font-semibold mb-2 ${theme === 'dark' ? 'text-white' : 'text-gray-800'}`}>Social</h4>
+            <h3 className={`font-semibold mb-2 ${theme === 'dark' ? 'text-white' : 'text-gray-800'}`}>Social</h3>
             <ul className="space-y-2">
               <li className="flex items-center gap-2">
                 <FaLinkedin className="w-4 h-4" />
@@ -98,7 +89,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className={`border-t text-center py-4 text-xs ${theme === 'dark' ? 'border-gray-800 text-gray-500' : 'border-gray-100 text-gray-500'}`}>
+        <div className={`border-t text-center py-4 text-xs ${theme === 'dark' ? 'border-gray-800 text-gray-500' : 'border-gray-100 text-gray-600'}`}>
           © {new Date().getFullYear()} AssuredGig. Empowering secure freelance work.
           <span className="mx-2">|</span>
           <Link href="/privacy" className="hover:underline">Privacy Policy</Link>

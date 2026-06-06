@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Sun, Moon, LogIn, LogOut, User, ChevronDown } from 'lucide-react';
@@ -67,8 +68,8 @@ export default function Navbar() {
       'px-3 py-2 text-sm font-medium rounded-md transition-all duration-200 bg-transparent border-none shadow-none',
       theme === 'light'
       ? pathname === path
-        ? 'text-cyan-600'
-        : 'text-gray-700 hover:text-cyan-500'
+        ? 'text-cyan-700'
+        : 'text-gray-700 hover:text-cyan-600'
       : pathname === path
         ? 'text-cyan-500'
         : 'text-gray-300 hover:text-cyan-400'
@@ -95,12 +96,14 @@ export default function Navbar() {
           <div className="flex-shrink-0">
             <Link href="/" className="text-2xl font-bold transition-all duration-200 hover:opacity-80">
               <span className={`flex items-center gap-2 ${theme === 'light' ? 'text-cyan-600' : 'text-white'}`}>
-              <img 
-                src="/logo.png" 
-                alt="AssuredGig" 
+              <Image
+                src="/logo.webp"
+                alt="AssuredGig"
+                width={32}
+                height={32}
                 className={cn(
-                "h-8 w-auto",
-                theme === 'light' ? 'brightness-100' : 'brightness-200'
+                  "h-8 w-auto",
+                  theme === 'light' ? 'brightness-100' : 'brightness-200'
                 )}
               />
               AssuredGig
@@ -167,7 +170,7 @@ export default function Navbar() {
                     className={cn(
                       "inline-flex items-center px-3 py-2 text-sm font-medium rounded-md transition-all duration-200",
                       theme === 'light' 
-                        ? 'text-cyan-500 hover:text-cyan-700 hover:bg-cyan-50' 
+                        ? 'text-cyan-700 hover:text-cyan-800 hover:bg-cyan-50' 
                         : 'text-gray-300 hover:text-white hover:bg-white/5'
                     )}
                   >
@@ -176,7 +179,7 @@ export default function Navbar() {
                   </Link>
                   <Link
                     href="/auth/register"
-                    className="inline-flex items-center px-3 py-2 text-sm font-medium rounded-md bg-cyan-500 hover:bg-cyan-600 text-white transition-all duration-200"
+                    className="inline-flex items-center px-3 py-2 text-sm font-medium rounded-md bg-cyan-700 hover:bg-cyan-800 text-white transition-all duration-200"
                   >
                     Sign Up
                   </Link>
@@ -189,10 +192,11 @@ export default function Navbar() {
               variant="ghost"
               size="icon"
               onClick={handleThemeToggle}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               className={cn(
                 "transition-all duration-200 rounded-full",
                 theme === 'light' 
-                  ? 'text-cyan-500 hover:text-cyan-700 hover:bg-cyan-50' 
+                  ? 'text-cyan-700 hover:text-cyan-800 hover:bg-cyan-50' 
                   : 'text-gray-300 hover:text-white hover:bg-white/5'
               )}
             >
@@ -218,10 +222,11 @@ export default function Navbar() {
               variant="ghost"
               size="icon"
               onClick={handleThemeToggle}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               className={cn(
                 "transition-all duration-200 rounded-full",
                 theme === 'light' 
-                  ? 'text-cyan-500 hover:text-cyan-700 hover:bg-cyan-50' 
+                  ? 'text-cyan-700 hover:text-cyan-800 hover:bg-cyan-50' 
                   : 'text-gray-300 hover:text-white hover:bg-white/5'
               )}
             >
@@ -243,6 +248,8 @@ export default function Navbar() {
               variant="ghost"
               size="icon"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isMobileMenuOpen}
               className={cn(
                 "transition-all duration-200 rounded-full",
                 theme === 'light' 

@@ -19,36 +19,32 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
+function getStoredTheme(): Theme {
+    if (typeof window === 'undefined') return 'light';
+
+    const storedTheme = localStorage.getItem('theme') as Theme | null;
+    if (storedTheme === 'light' || storedTheme === 'dark') {
+        return storedTheme;
+    }
+
+    const systemPrefersDark = window.matchMedia(
+        '(prefers-color-scheme: dark)'
+    ).matches;
+    return systemPrefersDark ? 'dark' : 'light';
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const [mounted, setMounted] = useState(false);
-    const [theme, setTheme] = useState<Theme>(() => {
-        // Check if we're in the browser
-        if (typeof window === 'undefined') return 'light';
+    // Always start as light so SSR and the first client render match.
+    const [theme, setTheme] = useState<Theme>('light');
 
-        // Check for system preference
-        const systemPrefersDark = window.matchMedia(
-            '(prefers-color-scheme: dark)'
-        ).matches;
-        const storedTheme = localStorage.getItem('theme') as Theme;
-
-        // Use stored theme if available, otherwise use system preference
-        const initialTheme =
-            storedTheme || (systemPrefersDark ? 'dark' : 'light');
-
-        // Apply theme immediately
-        document.documentElement.classList.toggle(
-            'dark',
-            initialTheme === 'dark'
-        );
-        return initialTheme;
-    });
-
-    // Handle hydration
     useEffect(() => {
+        const resolved = getStoredTheme();
+        setTheme(resolved);
+        document.documentElement.classList.toggle('dark', resolved === 'dark');
         setMounted(true);
     }, []);
 
-    // Listen for system theme changes
     useEffect(() => {
         const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
@@ -67,7 +63,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         return () => mediaQuery.removeEventListener('change', handleChange);
     }, []);
 
-    // Memoize the toggle function to prevent unnecessary re-renders
     const toggleTheme = useCallback(() => {
         setTheme(prevTheme => {
             const newTheme = prevTheme === 'light' ? 'dark' : 'light';
@@ -76,17 +71,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         });
     }, []);
 
-    // Update theme class when theme changes
     useEffect(() => {
-        const root = document.documentElement;
-        if (theme === 'dark') {
-            root.classList.add('dark');
-        } else {
-            root.classList.remove('dark');
-        }
-    }, [theme]);
+        if (!mounted) return;
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+    }, [theme, mounted]);
 
-    // Memoize the context value to prevent unnecessary re-renders
     const contextValue = useMemo(
         () => ({
             theme,

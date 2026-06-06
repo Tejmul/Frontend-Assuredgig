@@ -37,7 +37,7 @@ export default function FaqSection() {
 
   return (
     <section className={`flex flex-col items-center justify-center w-full py-12 px-4 ${theme === 'light' ? 'bg-gray-100' : 'bg-black'}`}>
-      <div className="text-sm font-bold text-cyan-500 tracking-widest mb-3 uppercase">
+      <div className="text-sm font-bold text-cyan-700 tracking-widest mb-3 uppercase">
         FAQ
       </div>
         <div className={`text-2xl md:text-5xl pb-10 text-center font-extrabold ${theme === 'light' ? 'text-gray-900' : 'text-white'} mb-4 leading-tight`}>

@@ -84,7 +84,7 @@ export default function GetStartedSection() {
     <section id="how-it-works" className={`w-full py-24 px-4 ${theme === 'light' ? 'bg-gray-100' : 'bg-black'}`}>
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-14">
-          <div className="text-sm font-bold text-cyan-500 tracking-widest mb-3 uppercase">HOW IT WORKS</div>
+          <div className="text-sm font-bold text-cyan-700 tracking-widest mb-3 uppercase">HOW IT WORKS</div>
           <h2 className={`text-5xl font-extrabold ${theme === 'light' ? 'text-gray-900' : 'text-white'} mb-6 leading-tight`}>
             Just 3 Steps to Get Started
           </h2>
@@ -96,7 +96,7 @@ export default function GetStartedSection() {
                 onClick={() => toggleUserType('client')}
                 className={`flex items-center gap-2 px-6 py-3 rounded-full font-semibold transition-all duration-300 ${
                   userType === 'client'
-                    ? 'bg-cyan-500 text-white shadow-lg'
+                    ? 'bg-cyan-700 text-white shadow-lg'
                     : theme === 'light'
                     ? 'text-gray-600 hover:text-gray-900'
                     : 'text-gray-400 hover:text-white'
@@ -109,7 +109,7 @@ export default function GetStartedSection() {
                 onClick={() => toggleUserType('freelancer')}
                 className={`flex items-center gap-2 px-6 py-3 rounded-full font-semibold transition-all duration-300 ${
                   userType === 'freelancer'
-                    ? 'bg-cyan-500 text-white shadow-lg'
+                    ? 'bg-cyan-700 text-white shadow-lg'
                     : theme === 'light'
                     ? 'text-gray-600 hover:text-gray-900'
                     : 'text-gray-400 hover:text-white'
@@ -207,6 +207,7 @@ export default function GetStartedSection() {
             <Image
               width={600}
               height={400}
+              sizes="(max-width: 768px) 100vw, 50vw"
               src="/dashboard-mockup.png"
               alt="Dashboard Mockup"
               priority

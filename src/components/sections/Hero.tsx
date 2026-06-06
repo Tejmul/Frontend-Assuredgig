@@ -7,33 +7,6 @@ import { motion } from "framer-motion";
 import { useTheme } from "@/context/ThemeContext";
 import { useAuthContext } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
-import HeroVideoDialog from "@/components/magicui/hero-video-dialog";
-
-const YOUTUBE_HERO_URL =
-  "https://youtu.be/vrAyEqe8Yps?si=n-t59PrWlvW4s0WF";
-
-function HeroVideoDialogDemo() {
-  return (
-    <div className="relative w-full flex justify-center my-8">
-      <div className="w-full max-w-5xl">
-        <HeroVideoDialog
-          className="block dark:hidden w-full"
-          animationStyle="from-center"
-          videoSrc={YOUTUBE_HERO_URL}
-          thumbnailSrc="/thumbnail.png"
-          thumbnailAlt="Assured Gig hero video"
-        />
-        <HeroVideoDialog
-          className="hidden dark:block w-full"
-          animationStyle="from-center"
-          videoSrc={YOUTUBE_HERO_URL}
-          thumbnailSrc="/thumbnail.png"
-          thumbnailAlt="Assured Gig hero video"
-        />
-      </div>
-    </div>
-  );
-}
 
 export default function Hero() {
   const { theme } = useTheme();
@@ -121,12 +94,6 @@ export default function Hero() {
               {isAuthenticated() ? "Find a Gig" : "Learn More"}
             </Button>
           </motion.div>
-          <HeroVideoDialogDemo />
-          {theme === "light" && (
-            <div className="mt-6 text-gray-400 text-sm text-center">
-
-            </div>
-          )}
         </main>
       </div>
     </div>

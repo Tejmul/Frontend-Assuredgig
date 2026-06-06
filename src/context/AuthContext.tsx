@@ -145,15 +145,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const isAuthenticated = useCallback(() => {
-    // Check if we're in the browser environment
-    if (typeof window === 'undefined') {
-      return false; // Return false during SSR
-    }
-    const token = localStorage.getItem('access');
-    // Only check for token existence, not user object
-    // User object will be loaded asynchronously if token exists
-    return !!token;
-  }, []);
+    // Use loaded user state so SSR and the first client render stay in sync.
+    return user !== null;
+  }, [user]);
 
   useEffect(() => {
     // Only run on client side
