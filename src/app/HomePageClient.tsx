@@ -1,7 +1,6 @@
 'use client';
 
 import Hero from "@/components/sections/Hero";
-import BentoDemo from "@/components/bento-grid-demo";
 import TypewriterEffectSmoothDemo from "@/components/ui/typewriter-effect-demo-1";
 import PainPointsSection from "@/components/sections/PainPoints";
 import SolutionSection from '@/components/sections/SolutionSection';
@@ -22,20 +21,6 @@ export default function HomePageClient() {
     >
       <Hero />
       <section className="flex-1 w-full flex flex-col items-center justify-center">
-        <div className="my-16 w-full">
-          <h2
-            className={
-              theme === "light"
-                ? "text-3xl font-bold text-center mb-8 text-black"
-                : "text-3xl font-bold text-center mb-8 text-white"
-            }
-          >
-            Why Choose AssuredGig?
-          </h2>
-          <div className="max-w-4xl mx-auto w-full">
-            <BentoDemo />
-          </div>
-        </div>
         <PainPointsSection />
         <SolutionSection />
         <div className='lg:px-70'>
