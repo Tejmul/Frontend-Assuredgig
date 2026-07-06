@@ -162,7 +162,7 @@ export default function MyPortfolioPage() {
               </p>
               <button 
                 onClick={() => router.push('/portfolios/create')} 
-                className="mt-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+                className="mt-4 px-4 py-2 bg-cyan-500 text-white rounded hover:bg-cyan-600"
               >
                 Create Portfolio
               </button>

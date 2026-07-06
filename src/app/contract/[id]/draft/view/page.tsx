@@ -165,7 +165,7 @@ export default function DraftViewPage() {
       <>
         <Navbar />
         <div className="flex justify-center items-center min-h-screen">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-cyan-600"></div>
         </div>
       </>
     );
@@ -182,7 +182,7 @@ export default function DraftViewPage() {
             </h2>
             <Button 
               onClick={() => navigate.push(`/contract/${contractId}`)}
-              className={theme === 'light' ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'bg-blue-500 hover:bg-blue-600 text-white'}
+              className={theme === 'light' ? 'bg-cyan-600 hover:bg-cyan-700 text-white' : 'bg-cyan-500 hover:bg-cyan-600 text-white'}
             >
               Back to Contract
             </Button>
@@ -424,7 +424,7 @@ export default function DraftViewPage() {
                   value="overview" 
                   className={theme === 'light' 
                     ? 'text-gray-700 data-[state=active]:bg-black data-[state=active]:text-white' 
-                    : 'text-gray-300 data-[state=active]:bg-blue-600 data-[state=active]:text-white'
+                    : 'text-gray-300 data-[state=active]:bg-cyan-600 data-[state=active]:text-white'
                   }
                 >
                   Overview
@@ -433,7 +433,7 @@ export default function DraftViewPage() {
                   value="changes" 
                   className={theme === 'light' 
                     ? 'text-gray-700 data-[state=active]:bg-black data-[state=active]:text-white' 
-                    : 'text-gray-300 data-[state=active]:bg-blue-600 data-[state=active]:text-white'
+                    : 'text-gray-300 data-[state=active]:bg-cyan-600 data-[state=active]:text-white'
                   }
                 >
                   Changes
@@ -442,7 +442,7 @@ export default function DraftViewPage() {
                   value="milestones" 
                   className={theme === 'light' 
                     ? 'text-gray-700 data-[state=active]:bg-black data-[state=active]:text-white' 
-                    : 'text-gray-300 data-[state=active]:bg-blue-600 data-[state=active]:text-white'
+                    : 'text-gray-300 data-[state=active]:bg-cyan-600 data-[state=active]:text-white'
                   }
                 >
                   Milestones
@@ -451,7 +451,7 @@ export default function DraftViewPage() {
                   value="terms" 
                   className={theme === 'light' 
                     ? 'text-gray-700 data-[state=active]:bg-black data-[state=active]:text-white' 
-                    : 'text-gray-300 data-[state=active]:bg-blue-600 data-[state=active]:text-white'
+                    : 'text-gray-300 data-[state=active]:bg-cyan-600 data-[state=active]:text-white'
                   }
                 >
                   Terms
@@ -677,7 +677,7 @@ export default function DraftViewPage() {
                             <h4 className={`font-semibold ${theme === 'light' ? 'text-black' : 'text-white'}`}>
                               {milestone.title}
                             </h4>
-                            <Badge className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300">
+                            <Badge className="bg-cyan-100 text-cyan-800 dark:bg-cyan-900 dark:text-cyan-300">
                               {formatCurrency(milestone.amount, draft.currency)}
                             </Badge>
                           </div>

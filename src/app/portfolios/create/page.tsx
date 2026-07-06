@@ -476,7 +476,7 @@ export default function CreatePortfolioPage() {
               </div>
             )}
             {user && (
-              <div className="mx-8 mt-4 p-4 bg-blue-50 border border-blue-200 text-blue-600 rounded-lg">
+              <div className="mx-8 mt-4 p-4 bg-cyan-50 border border-cyan-200 text-cyan-600 rounded-lg">
                 <div className="flex items-center gap-2">
                   <CheckCircle className="w-4 h-4" />
                   <span>Your basic profile information has been pre-filled. You can modify any fields and add your skills, projects, and more.</span>
@@ -700,7 +700,7 @@ export default function CreatePortfolioPage() {
                           <span
                             key={index}
                             className={`px-3 py-1 rounded-full text-sm flex items-center gap-2 ${
-                              theme === 'light' ? 'bg-blue-100 text-blue-800' : 'bg-blue-900 text-blue-300'
+                              theme === 'light' ? 'bg-cyan-100 text-cyan-800' : 'bg-cyan-900 text-cyan-300'
                             }`}
                           >
                             {language.name} ({language.proficiency})

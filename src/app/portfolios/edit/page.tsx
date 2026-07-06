@@ -651,7 +651,7 @@ const addCertification = useCallback(() => {
                           <span
                             key={index}
                             className={`px-3 py-1 rounded-full text-sm flex items-center gap-2 ${
-                              theme === 'light' ? 'bg-blue-100 text-blue-800' : 'bg-blue-900 text-blue-300'
+                              theme === 'light' ? 'bg-cyan-100 text-cyan-800' : 'bg-cyan-900 text-cyan-300'
                             }`}
                           >
                             {language.name} ({language.proficiency})

@@ -265,7 +265,7 @@ export default function SelectApplicationPage() {
             <div className="space-y-4">
               {loading ? (
                 <div className="flex justify-center items-center py-12">
-                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-cyan-600"></div>
                 </div>
               ) : filteredAndSortedApplications.length === 0 ? (
                                   <div className={`text-center py-12 ${theme === 'light' ? 'text-gray-600' : 'text-gray-400'}`}>
@@ -310,7 +310,7 @@ export default function SelectApplicationPage() {
                         <div className="flex flex-col items-end gap-2">
                           <Button
                             onClick={() => handleCreateContract(application)}
-                            className={`w-full ${theme === 'light' ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'bg-blue-700 hover:bg-blue-800 text-white'}`}
+                            className={`w-full ${theme === 'light' ? 'bg-cyan-600 hover:bg-cyan-700 text-white' : 'bg-cyan-700 hover:bg-cyan-800 text-white'}`}
                           >
                             Create Contract
                           </Button>

@@ -246,7 +246,7 @@ export default function CreateDraftPage() {
       <>
         <Navbar />
         <div className="flex justify-center items-center min-h-screen">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-cyan-600"></div>
         </div>
       </>
     );
@@ -299,7 +299,7 @@ export default function CreateDraftPage() {
                 <Button
                   onClick={handleSaveDraft}
                   disabled={saving}
-                  className="bg-blue-600 hover:bg-blue-700"
+                  className="bg-cyan-600 hover:bg-cyan-700"
                 >
                   <Save className="w-4 h-4 mr-2" />
                   {saving ? 'Creating...' : 'Create Draft'}
@@ -671,7 +671,7 @@ export default function CreateDraftPage() {
               <Button
                 onClick={handleSaveDraft}
                 disabled={saving}
-                className="bg-blue-600 hover:bg-blue-700"
+                className="bg-cyan-600 hover:bg-cyan-700"
               >
                 <Save className="w-4 h-4 mr-2" />
                 {saving ? 'Creating Draft...' : 'Create Draft'}

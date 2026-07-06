@@ -338,7 +338,7 @@ function CreateContractContent() {
       <>
         <Navbar />
         <div className="flex justify-center items-center min-h-screen">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-cyan-600"></div>
         </div>
       </>
     );
@@ -391,7 +391,7 @@ function CreateContractContent() {
                 <Button
                   onClick={handleCreateContract}
                   disabled={saving}
-                  className="bg-blue-600 hover:bg-blue-700"
+                  className="bg-cyan-600 hover:bg-cyan-700"
                 >
                   <Send className="w-4 h-4 mr-2" />
                   {saving ? 'Creating...' : 'Create Contract'}
@@ -793,7 +793,7 @@ export default function CreateContractPage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen w-full flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-cyan-600"></div>
       </div>
     }>
       <CreateContractContent />

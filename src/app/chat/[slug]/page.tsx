@@ -227,7 +227,7 @@ export default function IndividualChatPage() {
             <p className={`text-xl ${isDarkTheme ? 'text-white' : 'text-black'}`}>Chat not found</p>
             <Button 
               onClick={() => router.push('/chat')}
-              className="mt-4 bg-gradient-to-r from-cyan-500 to-blue-600"
+              className="mt-4 bg-gradient-to-r from-cyan-500 to-cyan-600"
             >
               Back to Chats
             </Button>
@@ -256,7 +256,7 @@ export default function IndividualChatPage() {
                     <ArrowLeft className="w-5 h-5" />
                   </Button>
                   
-                  <div className={`w-12 h-12 ${isDarkTheme ? 'bg-gradient-to-r from-cyan-500 to-blue-600' : 'bg-gradient-to-r from-cyan-500 to-blue-600'} rounded-full flex items-center justify-center`}>
+                  <div className={`w-12 h-12 ${isDarkTheme ? 'bg-gradient-to-r from-cyan-500 to-cyan-600' : 'bg-gradient-to-r from-cyan-500 to-cyan-600'} rounded-full flex items-center justify-center`}>
                     <User className="w-6 h-6 text-white" />
                   </div>
                   
@@ -351,7 +351,7 @@ export default function IndividualChatPage() {
             </div>
           )}
           {isConnected && !isAuthenticated && (
-            <div className={`px-4 py-2 text-center text-sm ${isDarkTheme ? 'bg-blue-900 text-blue-200' : 'bg-blue-100 text-blue-800'}`}>
+            <div className={`px-4 py-2 text-center text-sm ${isDarkTheme ? 'bg-cyan-900 text-cyan-200' : 'bg-cyan-100 text-cyan-800'}`}>
               Authenticating...
             </div>
           )}

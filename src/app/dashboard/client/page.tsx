@@ -174,7 +174,7 @@ export default function ClientDashboard() {
       case 'PENDING': return 'bg-yellow-500/10 text-yellow-400';
       case 'ACCEPTED': return 'bg-green-500/10 text-green-400';
       case 'REJECTED': return 'bg-red-500/10 text-red-400';
-      case 'FINISHED': return 'bg-blue-500/10 text-blue-400';
+      case 'FINISHED': return 'bg-cyan-500/10 text-cyan-400';
       case 'CANCELLED': return 'bg-gray-500/10 text-gray-400';
       default: return 'bg-gray-500/10 text-gray-400';
     }

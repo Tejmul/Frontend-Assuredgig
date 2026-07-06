@@ -26,7 +26,7 @@ const getStatusIcon = (status: string) => {
     case 'active':
       return <CheckCircle className="w-4 h-4 text-green-500" />;
     case 'completed':
-      return <CheckCircle2 className="w-4 h-4 text-blue-500" />;
+      return <CheckCircle2 className="w-4 h-4 text-cyan-500" />;
     case 'pending_client_approval':
     case 'pending_freelancer_approval':
       return <Clock className="w-4 h-4 text-yellow-500" />;
@@ -47,7 +47,7 @@ const getStatusColor = (status: string) => {
     case 'active':
       return 'bg-green-500/10 text-green-600 dark:text-green-400';
     case 'completed':
-      return 'bg-blue-500/10 text-blue-600 dark:text-blue-400';
+      return 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400';
     case 'pending_client_approval':
     case 'pending_freelancer_approval':
       return 'bg-yellow-500/10 text-yellow-600 dark:text-yellow-400';
@@ -216,7 +216,7 @@ export default function ContractsPage() {
               <div className="flex gap-3">
                 <Button
                   onClick={() => navigate.push('/contract/select-application')}
-                  className={theme === 'light' ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'bg-blue-700 hover:bg-blue-800 text-white'}
+                  className={theme === 'light' ? 'bg-cyan-600 hover:bg-cyan-700 text-white' : 'bg-cyan-700 hover:bg-cyan-800 text-white'}
                 >
                   <Plus className="w-4 h-4 mr-2" />
                   Create Contract
@@ -491,7 +491,7 @@ export default function ContractsPage() {
                         <Button
                           size="sm"
                           onClick={() => handleContractAction(contract, 'complete')}
-                          className={theme === 'light' ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'bg-blue-700 hover:bg-blue-800 text-white'}
+                          className={theme === 'light' ? 'bg-cyan-600 hover:bg-cyan-700 text-white' : 'bg-cyan-700 hover:bg-cyan-800 text-white'}
                         >
                           Complete
                         </Button>

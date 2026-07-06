@@ -90,7 +90,7 @@ export default function GigApplicationsPage() {
       case 'REJECTED':
         return 'bg-red-500 text-red-900';
       case 'FINISHED':
-        return 'bg-blue-500 text-blue-900';
+        return 'bg-cyan-500 text-cyan-900';
       default:
         return 'bg-gray-500 text-gray-900';
     }
@@ -194,7 +194,7 @@ export default function GigApplicationsPage() {
                             {app.freelancer.profile.skills.map((skill, index) => (
                               <span
                                 key={index}
-                                className={`px-3 py-1 rounded-full text-xs font-medium ${theme === 'light' ? 'bg-blue-100 text-blue-700 border border-blue-200' : 'bg-blue-900/20 text-blue-400 border border-blue-800'}`}
+                                className={`px-3 py-1 rounded-full text-xs font-medium ${theme === 'light' ? 'bg-cyan-100 text-cyan-700 border border-cyan-200' : 'bg-cyan-900/20 text-cyan-400 border border-cyan-800'}`}
                               >
                                 {skill}
                               </span>
@@ -300,7 +300,7 @@ export default function GigApplicationsPage() {
                             {app.freelancer.profile.skills.map((skill, index) => (
                               <span
                                 key={index}
-                                className={`px-3 py-1 rounded-full text-xs font-medium ${theme === 'light' ? 'bg-blue-100 text-blue-700 border border-blue-200' : 'bg-blue-900/20 text-blue-400 border border-blue-800'}`}
+                                className={`px-3 py-1 rounded-full text-xs font-medium ${theme === 'light' ? 'bg-cyan-100 text-cyan-700 border border-cyan-200' : 'bg-cyan-900/20 text-cyan-400 border border-cyan-800'}`}
                               >
                                 {skill}
                               </span>
@@ -385,7 +385,7 @@ export default function GigApplicationsPage() {
                             {app.freelancer.profile.skills.map((skill, index) => (
                               <span
                                 key={index}
-                                className={`px-3 py-1 rounded-full text-xs font-medium ${theme === 'light' ? 'bg-blue-100 text-blue-700 border border-blue-200' : 'bg-blue-900/20 text-blue-400 border border-blue-800'}`}
+                                className={`px-3 py-1 rounded-full text-xs font-medium ${theme === 'light' ? 'bg-cyan-100 text-cyan-700 border border-cyan-200' : 'bg-cyan-900/20 text-cyan-400 border border-cyan-800'}`}
                               >
                                 {skill}
                               </span>
@@ -461,7 +461,7 @@ export default function GigApplicationsPage() {
                             {app.freelancer.profile.skills.map((skill, index) => (
                               <span
                                 key={index}
-                                className={`px-3 py-1 rounded-full text-xs font-medium ${theme === 'light' ? 'bg-blue-100 text-blue-700 border border-blue-200' : 'bg-blue-900/20 text-blue-400 border border-blue-800'}`}
+                                className={`px-3 py-1 rounded-full text-xs font-medium ${theme === 'light' ? 'bg-cyan-100 text-cyan-700 border border-cyan-200' : 'bg-cyan-900/20 text-cyan-400 border border-cyan-800'}`}
                               >
                                 {skill}
                               </span>

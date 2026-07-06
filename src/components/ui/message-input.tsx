@@ -103,7 +103,7 @@ export default function MessageInput({
         disabled={!value.trim() || disabled}
         className={`p-3 rounded-full transition-all duration-200 ${
           value.trim() && !disabled
-            ? 'bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 transform hover:scale-105'
+            ? 'bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-600 hover:to-cyan-700 transform hover:scale-105'
             : isDarkTheme ? 'bg-gray-700 text-gray-400' : 'bg-gray-200 text-gray-400'
         }`}
       >

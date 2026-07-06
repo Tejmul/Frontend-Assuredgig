@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { useTheme } from '@/context/ThemeContext';
+import RequireAuth from '@/components/auth/RequireAuth';
 
 export default function ChatLayout({
   children,
@@ -22,8 +23,13 @@ export default function ChatLayout({
   const isDarkTheme = theme === 'dark';
 
   return (
-    <div className={`min-h-screen ${isDarkTheme ? 'bg-black' : 'bg-gray-50'}`}>
-      {children}
-    </div>
+    <RequireAuth
+      title="Sign in to start chatting"
+      message="Log in or create an account to message clients and freelancers securely."
+    >
+      <div className={`min-h-screen ${isDarkTheme ? 'bg-black' : 'bg-gray-50'}`}>
+        {children}
+      </div>
+    </RequireAuth>
   );
-} 
+}

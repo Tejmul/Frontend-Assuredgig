@@ -195,8 +195,8 @@ export default function LoginPage() {
               href="/auth/forgot-password" 
               className={`text-sm transition-colors ${
                 theme === 'light' 
-                  ? 'text-blue-600 hover:text-blue-700' 
-                  : 'text-blue-400 hover:text-blue-300'
+                  ? 'text-cyan-600 hover:text-cyan-700' 
+                  : 'text-cyan-400 hover:text-cyan-300'
               }`}
             >
               Forgot password?
@@ -224,8 +224,8 @@ export default function LoginPage() {
             disabled={loading}
             className={`w-full py-3 rounded-lg font-medium transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center ${
               theme === 'light'
-                ? 'bg-blue-600 hover:bg-blue-700 text-white'
-                : 'bg-blue-500 hover:bg-blue-400 text-white'
+                ? 'bg-cyan-600 hover:bg-cyan-700 text-white'
+                : 'bg-cyan-500 hover:bg-cyan-400 text-white'
             }`}
           >
             {loading ? (
@@ -251,8 +251,8 @@ export default function LoginPage() {
               href="/auth/register" 
               className={`font-medium transition-colors ${
                 theme === 'light'
-                  ? 'text-blue-600 hover:text-blue-700'
-                  : 'text-blue-400 hover:text-blue-300'
+                  ? 'text-cyan-600 hover:text-cyan-700'
+                  : 'text-cyan-400 hover:text-cyan-300'
               }`}
             >
               Sign up

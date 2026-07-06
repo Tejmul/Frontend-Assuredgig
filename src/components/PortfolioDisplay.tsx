@@ -430,7 +430,7 @@ const PortfolioDisplay: React.FC<PortfolioDisplayProps> = ({
                             </div>
                             {/* <div className="text-center">
                                 <div className="flex items-center justify-center mb-2">
-                                    <Eye className="w-5 h-5 text-blue-500" />
+                                    <Eye className="w-5 h-5 text-cyan-500" />
                                 </div>
                                 <p
                                     className={cn(
@@ -471,7 +471,7 @@ const PortfolioDisplay: React.FC<PortfolioDisplayProps> = ({
                                 {onEdit && (
                                     <Button 
                                         onClick={onEdit} 
-                                        className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-medium"
+                                        className="bg-gradient-to-r from-cyan-500 to-cyan-500 hover:from-cyan-600 hover:to-cyan-600 text-white font-medium"
                                     >
                                         <Edit className="w-4 h-4 mr-2" />
                                         Edit Portfolio
@@ -520,7 +520,7 @@ const PortfolioDisplay: React.FC<PortfolioDisplayProps> = ({
                                     </p>
                                 </div>
                                 <div className="text-center">
-                                    <div className="flex items-center text-2xl font-bold text-blue-500 mb-1">
+                                    <div className="flex items-center text-2xl font-bold text-cyan-500 mb-1">
                                         <DollarSign className="w-5 h-5" />
                                         {Number(portfolio.user.profile?.hourly_rate || 0).toFixed(2)}
                                     </div>
@@ -770,7 +770,7 @@ const PortfolioDisplay: React.FC<PortfolioDisplayProps> = ({
                                                             />
                                                         )}
                                                     </div>
-                                                    <p className="text-blue-500 text-sm mb-2">
+                                                    <p className="text-cyan-500 text-sm mb-2">
                                                         {project.category}
                                                     </p>
                                                     <p
@@ -1028,7 +1028,7 @@ const PortfolioDisplay: React.FC<PortfolioDisplayProps> = ({
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className={cn(
-                                                'flex items-center gap-3 text-sm hover:text-blue-500 transition-colors',
+                                                'flex items-center gap-3 text-sm hover:text-cyan-500 transition-colors',
                                                 mounted && theme === 'dark'
                                                     ? 'text-gray-400'
                                                     : 'text-gray-600'

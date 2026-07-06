@@ -79,7 +79,7 @@ export default function FreelancerDashboard() {
       case 'PENDING': return 'bg-yellow-500/10 text-yellow-400';
       case 'ACCEPTED': return 'bg-green-500/10 text-green-400';
       case 'REJECTED': return 'bg-red-500/10 text-red-400';
-      case 'FINISHED': return 'bg-blue-500/10 text-blue-400';
+      case 'FINISHED': return 'bg-cyan-500/10 text-cyan-400';
       case 'CANCELLED': return 'bg-gray-500/10 text-gray-400';
       default: return 'bg-gray-500/10 text-gray-400';
     }
@@ -182,10 +182,10 @@ export default function FreelancerDashboard() {
               </div>
               <div className={`${theme === 'light' ? 'bg-white border-gray-200' : 'bg-neutral-900 border-gray-700'} border rounded-2xl p-4 transition-all duration-200 hover:shadow-lg`}>
                 <div className="flex items-center gap-2 mb-2">
-                  <Award className={`w-5 h-5 text-blue-500`} />
+                  <Award className={`w-5 h-5 text-cyan-500`} />
                   <span className={`text-sm ${theme === 'light' ? 'text-black' : 'text-white'}`}>Finished</span>
                 </div>
-                <span className={`text-2xl font-bold text-blue-500`}>
+                <span className={`text-2xl font-bold text-cyan-500`}>
                   {stats.finished}
                 </span>
               </div>

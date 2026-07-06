@@ -113,7 +113,7 @@ export default function ChatListPage() {
         <section className="py-16 px-6 w-full">
           <div className="max-w-7xl mx-auto text-center">
             <div className="flex items-center justify-center mb-6">
-              <div className={`w-16 h-16 ${isDarkTheme ? 'bg-gradient-to-r from-cyan-500 to-blue-600' : 'bg-gradient-to-r from-cyan-500 to-blue-600'} rounded-full flex items-center justify-center`}>
+              <div className={`w-16 h-16 ${isDarkTheme ? 'bg-gradient-to-r from-cyan-500 to-cyan-600' : 'bg-gradient-to-r from-cyan-500 to-cyan-600'} rounded-full flex items-center justify-center`}>
                 <MessageSquare className="w-8 h-8 text-white" />
               </div>
             </div>
@@ -158,7 +158,7 @@ export default function ChatListPage() {
                   </p>
                   <Button
                     onClick={() => router.push('/gigs')}
-                    className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white px-8 py-3 text-lg"
+                    className="bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-600 hover:to-cyan-700 text-white px-8 py-3 text-lg"
                     size="lg"
                   >
                     <Plus className="w-5 h-5 mr-2" />
@@ -180,7 +180,7 @@ export default function ChatListPage() {
                         <div className="flex items-center justify-between">
                           <div className="flex-1">
                             <div className="flex items-center space-x-4">
-                              <div className={`w-12 h-12 ${isDarkTheme ? 'bg-gradient-to-r from-cyan-500 to-blue-600' : 'bg-gradient-to-r from-cyan-500 to-blue-600'} rounded-full flex items-center justify-center`}>
+                              <div className={`w-12 h-12 ${isDarkTheme ? 'bg-gradient-to-r from-cyan-500 to-cyan-600' : 'bg-gradient-to-r from-cyan-500 to-cyan-600'} rounded-full flex items-center justify-center`}>
                                 <MessageSquare className="w-6 h-6 text-white" />
                               </div>
                               <div className="flex-1">

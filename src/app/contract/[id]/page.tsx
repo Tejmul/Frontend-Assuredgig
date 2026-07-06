@@ -31,7 +31,7 @@ const getStatusIcon = (status: string) => {
     case 'active':
       return <CheckCircle className="w-5 h-5 text-green-500" />;
     case 'completed':
-      return <CheckCircle2 className="w-5 h-5 text-blue-500" />;
+      return <CheckCircle2 className="w-5 h-5 text-cyan-500" />;
     case 'pending_client_approval':
     case 'pending_freelancer_approval':
       return <Clock className="w-5 h-5 text-yellow-500" />;
@@ -52,7 +52,7 @@ const getStatusColor = (status: string) => {
     case 'active':
       return 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300';
     case 'completed':
-      return 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300';
+      return 'bg-cyan-100 text-cyan-800 dark:bg-cyan-900 dark:text-cyan-300';
     case 'pending_client_approval':
     case 'pending_freelancer_approval':
       return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300';
@@ -529,7 +529,7 @@ export default function ContractDetailPage() {
       <>
         <Navbar />
         <div className="flex justify-center items-center min-h-screen">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-cyan-600"></div>
         </div>
       </>
     );
@@ -649,7 +649,7 @@ export default function ContractDetailPage() {
                     {contract.can_complete && (
                       <Button
                         onClick={() => handleContractAction('complete')}
-                        className={`text-sm whitespace-nowrap ${theme === 'light' ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'bg-blue-700 hover:bg-blue-800 text-white'}`}
+                        className={`text-sm whitespace-nowrap ${theme === 'light' ? 'bg-cyan-600 hover:bg-cyan-700 text-white' : 'bg-cyan-700 hover:bg-cyan-800 text-white'}`}
                       >
                         <CheckCircle2 className="w-4 h-4 mr-2" />
                         <span className="hidden sm:inline">Mark Complete & Transfer Pay</span>
@@ -707,7 +707,7 @@ export default function ContractDetailPage() {
                             <Button 
                               onClick={handleProgressRequest}
                               disabled={!progressRequest.trim()}
-                              className={theme === 'light' ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'bg-blue-700 hover:bg-blue-800 text-white'}
+                              className={theme === 'light' ? 'bg-cyan-600 hover:bg-cyan-700 text-white' : 'bg-cyan-700 hover:bg-cyan-800 text-white'}
                             >
                               Send Request
                             </Button>
@@ -769,7 +769,7 @@ export default function ContractDetailPage() {
                             <Button 
                               onClick={handleMilestoneUpdate}
                               disabled={!selectedMilestone || !milestoneUpdate.trim()}
-                              className={theme === 'light' ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'bg-blue-700 hover:bg-blue-800 text-white'}
+                              className={theme === 'light' ? 'bg-cyan-600 hover:bg-cyan-700 text-white' : 'bg-cyan-700 hover:bg-cyan-800 text-white'}
                             >
                               Submit Update
                             </Button>
@@ -972,7 +972,7 @@ export default function ContractDetailPage() {
                       value="overview" 
                       className={theme === 'light' 
                         ? 'text-gray-700 data-[state=active]:bg-black data-[state=active]:text-white' 
-                        : 'text-gray-300 data-[state=active]:bg-blue-600 data-[state=active]:text-white'
+                        : 'text-gray-300 data-[state=active]:bg-cyan-600 data-[state=active]:text-white'
                       }
                     >
                       Overview
@@ -981,7 +981,7 @@ export default function ContractDetailPage() {
                       value="milestones" 
                       className={theme === 'light' 
                         ? 'text-gray-700 data-[state=active]:bg-black data-[state=active]:text-white' 
-                        : 'text-gray-300 data-[state=active]:bg-blue-600 data-[state=active]:text-white'
+                        : 'text-gray-300 data-[state=active]:bg-cyan-600 data-[state=active]:text-white'
                       }
                     >
                       Milestones
@@ -990,7 +990,7 @@ export default function ContractDetailPage() {
                       value="details" 
                       className={theme === 'light' 
                         ? 'text-gray-700 data-[state=active]:bg-black data-[state=active]:text-white' 
-                        : 'text-gray-300 data-[state=active]:bg-blue-600 data-[state=active]:text-white'
+                        : 'text-gray-300 data-[state=active]:bg-cyan-600 data-[state=active]:text-white'
                       }
                     >
                       Details
@@ -999,7 +999,7 @@ export default function ContractDetailPage() {
                       value="timeline" 
                       className={theme === 'light' 
                         ? 'text-gray-700 data-[state=active]:bg-black data-[state=active]:text-white' 
-                        : 'text-gray-300 data-[state=active]:bg-blue-600 data-[state=active]:text-white'
+                        : 'text-gray-300 data-[state=active]:bg-cyan-600 data-[state=active]:text-white'
                       }
                     >
                       Timeline
@@ -1245,7 +1245,7 @@ export default function ContractDetailPage() {
                           
                           {contract.client_approved_at && (
                             <div className="flex items-center gap-4">
-                              <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+                              <div className="w-3 h-3 bg-cyan-500 rounded-full"></div>
                               <div>
                                 <h4 className={`font-medium ${theme === 'light' ? 'text-black' : 'text-white'}`}>Client Approved</h4>
                                 <p className={`text-sm ${theme === 'light' ? 'text-gray-600' : 'text-gray-400'}`}>
@@ -1257,7 +1257,7 @@ export default function ContractDetailPage() {
                           
                           {contract.freelancer_approved_at && (
                             <div className="flex items-center gap-4">
-                              <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+                              <div className="w-3 h-3 bg-cyan-500 rounded-full"></div>
                               <div>
                                 <h4 className={`font-medium ${theme === 'light' ? 'text-black' : 'text-white'}`}>Freelancer Approved</h4>
                                 <p className={`text-sm ${theme === 'light' ? 'text-gray-600' : 'text-gray-400'}`}>
@@ -1313,7 +1313,7 @@ export default function ContractDetailPage() {
                           </div>
                         ) : (
                           history.map((entry, index) => (
-                            <div key={index} className="border-l-2 border-blue-500 pl-4 pb-4">
+                            <div key={index} className="border-l-2 border-cyan-500 pl-4 pb-4">
                               <div className="flex items-start justify-between">
                                 <div className="flex-1">
                                   <p className={`text-sm font-medium ${theme === 'light' ? 'text-black' : 'text-white'}`}>
