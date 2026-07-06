@@ -37,13 +37,13 @@ export default function Hero() {
   //   return (<> </>)
   // }
   return (
-    <div className={theme === "light" 
-      ? "relative min-h-[80vh] flex flex-col bg-gradient-to-b from-white to-cyan-50/30" 
+    <div className={theme === "light"
+      ? "relative min-h-[80vh] flex flex-col bg-gradient-to-b from-white to-cyan-50/30"
       : "relative min-h-[80vh] flex flex-col bg-black"}>
       <Navbar />
       <div className="flex flex-1 items-center justify-center w-full pb-12">
         <main className="w-full max-w-7xl px-4 flex flex-col items-center justify-center text-center">
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
@@ -53,7 +53,7 @@ export default function Hero() {
           >
             The Future of <span className={theme === 'dark' ? 'text-cyan-400' : 'text-cyan-500'}>Freelancing</span>
           </motion.h1>
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
@@ -61,12 +61,12 @@ export default function Hero() {
               ? "text-lg sm:text-xl md:text-2xl text-gray-500 mb-8 max-w-3xl mx-auto"
               : "text-lg sm:text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto"}
           >
-            {isAuthenticated() 
+            {isAuthenticated()
               ? `Welcome back, ${user?.user_name}! Ready to continue your freelance journey?`
               : "Find your next freelance opportunity with confidence and security."
             }
           </motion.p>
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.4 }}
@@ -98,4 +98,4 @@ export default function Hero() {
       </div>
     </div>
   );
-} 
+}

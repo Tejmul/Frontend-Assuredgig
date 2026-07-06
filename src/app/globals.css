@@ -373,3 +373,147 @@ html,
 body {
   overscroll-behavior: none;
 }
+
+/* ============================================================
+   AssuredGig design system — cyan palette, theme-aware
+   ============================================================ */
+
+/* Masked grid backdrop */
+.ag-grid {
+  background-image:
+    linear-gradient(to right, rgba(6, 182, 212, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 182, 212, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+.dark .ag-grid {
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.07) 1px, transparent 1px);
+}
+
+/* Aurora glow blobs (place inside a relative, overflow-hidden container) */
+.ag-aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  pointer-events: none;
+  opacity: 0.5;
+  background: radial-gradient(circle at center, rgba(6, 182, 212, 0.55), transparent 70%);
+  animation: ag-drift 18s ease-in-out infinite;
+}
+.dark .ag-aurora {
+  opacity: 0.35;
+  background: radial-gradient(circle at center, rgba(34, 211, 238, 0.5), transparent 70%);
+}
+
+@keyframes ag-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(6%, -4%, 0) scale(1.08); }
+  66% { transform: translate3d(-5%, 5%, 0) scale(0.95); }
+}
+
+/* Glass surface — refined for both themes */
+.ag-glass {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(6, 182, 212, 0.14);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 40px -12px rgba(6, 182, 212, 0.18);
+}
+.dark .ag-glass {
+  background: rgba(13, 17, 23, 0.6);
+  border: 1px solid rgba(34, 211, 238, 0.12);
+  box-shadow: 0 8px 40px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* Card with cyan hover lift */
+.ag-card {
+  border-radius: 1rem;
+  border: 1px solid rgba(6, 182, 212, 0.12);
+  background: rgba(255, 255, 255, 0.85);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.ag-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(6, 182, 212, 0.5);
+  box-shadow: 0 24px 48px -18px rgba(6, 182, 212, 0.28);
+}
+.dark .ag-card {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(17, 22, 30, 0.7);
+}
+.dark .ag-card:hover {
+  border-color: rgba(34, 211, 238, 0.4);
+  box-shadow: 0 24px 48px -18px rgba(34, 211, 238, 0.18);
+}
+
+/* Pill / eyebrow badge */
+.ag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #0e7490;
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.22);
+}
+.dark .ag-pill {
+  color: #67e8f9;
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.2);
+}
+
+/* Cyan gradient text */
+.ag-gradient-text {
+  background: linear-gradient(120deg, #06b6d4, #22d3ee 45%, #0891b2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Soft text glow for hero headline accents */
+.ag-glow {
+  text-shadow: 0 0 24px rgba(34, 211, 238, 0.45);
+}
+
+/* Section rhythm */
+.ag-section {
+  width: 100%;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+@media (min-width: 768px) {
+  .ag-section { padding-top: 7rem; padding-bottom: 7rem; }
+}
+
+/* Shimmering gradient border button */
+.ag-btn-glow {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.ag-btn-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(120deg, #22d3ee, #06b6d4, #0891b2, #22d3ee);
+  background-size: 300% 300%;
+  animation: ag-shine 4s linear infinite;
+}
+@keyframes ag-shine {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+/* Reveal-on-scroll fallback */
+@media (prefers-reduced-motion: reduce) {
+  .ag-aurora, .ag-btn-glow::before { animation: none !important; }
+}
