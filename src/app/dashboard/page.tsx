@@ -1,462 +1,269 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
-  Clock, TrendingUp, DollarSign, CheckCircle, Play, Pause, BarChart3,
-  Activity, Zap, Target, Award, User, Mail, Phone
+  FileText, DollarSign, Clock, CheckCircle, Briefcase, Send, ArrowRight,
+  User, Plus, LayoutDashboard, Loader2, Sparkles, TrendingUp
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
 import Navbar from '@/components/layout/Navbar';
 import { useTheme } from '@/context/ThemeContext';
 import { useAuthContext } from '@/context/AuthContext';
 import axiosInstance from '@/lib/axios';
 
-const FreelancerDashboard = () => {
-  const [activeContract, setActiveContract] = useState(0);
-  const [isTimerRunning, setIsTimerRunning] = useState(false);
-  const [timeLeft, setTimeLeft] = useState({ days: 15, hours: 8, minutes: 42, seconds: 18 });
-  const [userProfile, setUserProfile] = useState<any>(null);
+interface Stats {
+  total_contracts: number;
+  active_contracts: number;
+  total_earned: number;
+  pending_approval: number;
+}
+
+const formatCurrency = (amount: number, currency = 'USD') =>
+  new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: 0 }).format(amount || 0);
+
+const formatStatus = (s: string) =>
+  (s || '').replace(/_/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase());
+
+const statusColor = (status: string) => {
+  switch (status) {
+    case 'active': return 'bg-green-500/10 text-green-600 dark:text-green-400';
+    case 'completed': return 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400';
+    case 'pending_client_approval':
+    case 'pending_freelancer_approval': return 'bg-yellow-500/10 text-yellow-600 dark:text-yellow-400';
+    case 'disputed': return 'bg-red-500/10 text-red-600 dark:text-red-400';
+    case 'draft': return 'bg-orange-500/10 text-orange-600 dark:text-orange-400';
+    default: return 'bg-gray-500/10 text-gray-600 dark:text-gray-400';
+  }
+};
+
+export default function DashboardPage() {
+  const { theme, mounted } = useTheme();
+  const { user } = useAuthContext();
+  const router = useRouter();
+  const light = theme === 'light';
+
+  const [profile, setProfile] = useState<any>(null);
+  const [stats, setStats] = useState<Stats | null>(null);
+  const [contracts, setContracts] = useState<any[]>([]);
+  const [appliedCount, setAppliedCount] = useState<number | null>(null);
+  const [postedCount, setPostedCount] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
-  const {theme, mounted} = useTheme();
-  const { user, fetchUserProfile } = useAuthContext();
-  
-  const isDarkTheme = theme === 'dark';
 
-  // Fetch user profile on component mount
   useEffect(() => {
-    const loadUserProfile = async () => {
-      if (user) {
-        try {
-          const response = await axiosInstance.get('/users/profile/');
-          setUserProfile(response.data);
-        } catch (error) {
-          console.error('Failed to fetch user profile:', error);
-        } finally {
-          setLoading(false);
-        }
-      } else {
-        setLoading(false);
-      }
+    let cancelled = false;
+    const load = async () => {
+      setLoading(true);
+      const [p, s, c, applied, posted] = await Promise.allSettled([
+        axiosInstance.get('/users/profile/'),
+        axiosInstance.get('/contracts/stats/'),
+        axiosInstance.get('/contracts/'),
+        axiosInstance.get('/freelancer/applied-gigs/'),
+        axiosInstance.get('/client/get-user-gigs/'),
+      ]);
+      if (cancelled) return;
+      if (p.status === 'fulfilled') setProfile(p.value.data);
+      if (s.status === 'fulfilled') setStats(s.value.data.stats ?? s.value.data);
+      if (c.status === 'fulfilled') setContracts(c.value.data.contracts || []);
+      if (applied.status === 'fulfilled') setAppliedCount((applied.value.data.applications || []).length);
+      if (posted.status === 'fulfilled') setPostedCount((posted.value.data.gig || []).length);
+      setLoading(false);
     };
+    load();
+    return () => { cancelled = true; };
+  }, []);
 
-    loadUserProfile();
-  }, [user]);
+  if (!mounted) return null;
 
-  const contracts = [
-    {
-      id: 1,
-      title: 'E-commerce Platform Development',
-      client: 'TechCorp Inc.',
-      progress: 68,
-      deadline: '2025-06-18',
-      budget: 15000,
-      earned: 10200,
-      status: 'In Progress',
-      priority: 'high',
-      tasks: { completed: 14, total: 22 }
-    },
-    {
-      id: 2,
-      title: 'Mobile App UI/UX Design',
-      client: 'StartupXYZ',
-      progress: 89,
-      deadline: '2025-06-10',
-      budget: 8500,
-      earned: 7565,
-      status: 'Near Completion',
-      priority: 'medium',
-      tasks: { completed: 18, total: 20 }
-    },
-    {
-      id: 3,
-      title: 'Brand Identity Package',
-      client: 'Creative Agency',
-      progress: 34,
-      deadline: '2025-06-25',
-      budget: 5000,
-      earned: 1700,
-      status: 'In Progress',
-      priority: 'low',
-      tasks: { completed: 6, total: 18 }
-    }
+  if (loading) {
+    return (
+      <>
+        <Navbar />
+        <div className={`min-h-screen flex items-center justify-center ${light ? 'bg-white' : 'bg-black'}`}>
+          <Loader2 className={`h-8 w-8 animate-spin ${light ? 'text-cyan-600' : 'text-cyan-400'}`} />
+        </div>
+      </>
+    );
+  }
+
+  const displayName = profile?.user_name || user?.user_name || 'there';
+  const skills: string[] = profile?.profile?.skills || [];
+
+  const statTiles = [
+    { label: 'Active Contracts', value: stats?.active_contracts ?? 0, icon: Briefcase, tint: 'text-cyan-500' },
+    { label: 'Total Earned', value: formatCurrency(stats?.total_earned ?? 0), icon: DollarSign, tint: 'text-green-500' },
+    { label: 'Pending Approval', value: stats?.pending_approval ?? 0, icon: Clock, tint: 'text-yellow-500' },
+    { label: 'Total Contracts', value: stats?.total_contracts ?? 0, icon: FileText, tint: 'text-cyan-500' },
   ];
 
-  const currentContract = contracts[activeContract];
+  const activity = [
+    { label: 'Applications sent', value: appliedCount, href: '/dashboard/freelancer', icon: Send },
+    { label: 'Gigs posted', value: postedCount, href: '/dashboard/client', icon: Briefcase },
+  ];
 
-  useEffect(() => {
-    if (isTimerRunning) {
-      const timer = setInterval(() => {
-        setTimeLeft(prev => {
-          if (prev.seconds > 0) return { ...prev, seconds: prev.seconds - 1 };
-          else if (prev.minutes > 0) return { ...prev, minutes: prev.minutes - 1, seconds: 59 };
-          else if (prev.hours > 0) return { ...prev, hours: prev.hours - 1, minutes: 59, seconds: 59 };
-          else if (prev.days > 0) return { ...prev, days: prev.days - 1, hours: 23, minutes: 59, seconds: 59 };
-          return prev;
-        });
-      }, 1000);
-      return () => clearInterval(timer);
-    }
-  }, [isTimerRunning]);
-  
-  if(!mounted){
-    return null;
-  }
-  const ProgressRing = ({ progress, size = 120, strokeWidth = 8 }: { progress: number; size?: number; strokeWidth?: number }) => {
-    const radius = (size - strokeWidth) / 2;
-    const circumference = radius * 2 * Math.PI;
-    const strokeDasharray = `${circumference} ${circumference}`;
-    const strokeDashoffset = circumference - (progress / 100) * circumference;
-// const {theme, mounted} = useTheme();
-  
-    return (
-      <div className="relative">
-        <svg className="transform -rotate-90" width={size} height={size}>
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={radius}
-            stroke={isDarkTheme ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}
-            strokeWidth={strokeWidth}
-            fill="transparent"
-          />
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={radius}
-            stroke={isDarkTheme ? 'rgb(34, 211, 238)' : 'rgb(34, 211, 238)'}
-            strokeWidth={strokeWidth}
-            fill="transparent"
-            strokeDasharray={strokeDasharray}
-            strokeDashoffset={strokeDashoffset}
-            strokeLinecap="round"
-            className="transition-all duration-1000 ease-out"
-          />
-          {isDarkTheme && (
-            <defs>
-              <linearGradient id="blue-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#2563eb" />
-                <stop offset="100%" stopColor="#60a5fa" />
-              </linearGradient>
-            </defs>
-          )}
-        </svg>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <span className={`text-2xl font-bold ${isDarkTheme ? 'text-white' : 'text-black'}`}>{progress}%</span>
-        </div>
-      </div>
-    );
-  };
-
-  const AnimatedCounter = ({ value, prefix = '', suffix = '' }: { value: number; prefix?: string; suffix?: string }) => {
-    const [displayValue, setDisplayValue] = useState(0);
-
-    useEffect(() => {
-      let start = 0;
-      const increment = value / 100;
-      const timer = setInterval(() => {
-        start += increment;
-        if (start >= value) {
-          setDisplayValue(value);
-          clearInterval(timer);
-        } else {
-          setDisplayValue(Math.floor(start));
-        }
-      }, 20);
-      return () => clearInterval(timer);
-    }, [value]);
-
-    return (
-      <span className={`font-black text-3xl ${isDarkTheme ? 'text-white' : 'text-black'}`}>
-        {prefix}{displayValue.toLocaleString()}{suffix}
-      </span>
-    );
-  };
+  const quickLinks = [
+    { label: 'Post a gig', href: '/gigs/new', icon: Plus },
+    { label: 'Browse gigs', href: '/gigs', icon: Sparkles },
+    { label: 'My contracts', href: '/contract', icon: FileText },
+    { label: 'Edit profile', href: '/profile', icon: User },
+  ];
 
   return (
     <>
       <Navbar />
-      <div className={`min-h-screen pt-20 w-full flex flex-col ${isDarkTheme ? 'bg-black' : 'bg-gray-100'}`}>
+      <div className={`min-h-screen w-full pt-20 ${light ? 'bg-white' : 'bg-black'}`}>
+        {/* Header */}
+        <section className="relative overflow-hidden">
+          <div className="pointer-events-none absolute inset-0 ag-grid" />
+          <div className="pointer-events-none absolute inset-0">
+            <div className="ag-aurora left-[-10%] top-[-6rem] h-[24rem] w-[24rem]" />
+          </div>
+          <div className="relative max-w-7xl mx-auto px-6 py-10">
+            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
+              <span className="ag-pill"><LayoutDashboard className="h-3.5 w-3.5" /> Overview</span>
+              <h1 className={`mt-4 text-3xl sm:text-4xl font-bold ${light ? 'text-gray-900' : 'text-white'}`}>
+                Welcome back, <span className="ag-gradient-text">{displayName}</span>
+              </h1>
+              <p className={`mt-2 ${light ? 'text-gray-600' : 'text-gray-400'}`}>
+                Here&apos;s a live snapshot of your work on AssuredGig.
+              </p>
+            </motion.div>
+          </div>
+        </section>
 
-        {/* Main Content Area */}
-        <section className="py-16 px-6 w-full">
-          <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
-            {/* Left Column: Contract Selector & Quick Stats */}
-            <div className="md:col-span-1 flex flex-col gap-8">
-              {/* User Profile Card */}
-              {userProfile && (
-                <div className={`${isDarkTheme ? 'bg-neutral-900 border border-gray-600' : 'bg-white border border-gray-200'} rounded-2xl p-6 transition-transform duration-200 hover:scale-105 hover:shadow-2xl`}>
-                  <h3 className={`text-lg font-semibold ${isDarkTheme ? 'text-white' : 'text-black'} mb-4 flex items-center gap-2`}>
-                    <User className={`w-5 h-5 ${isDarkTheme ? 'text-white' : 'text-black'}`} />
-                    Profile
-                  </h3>
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-2">
-                      <User className={`w-4 h-4 ${isDarkTheme ? 'text-gray-400' : 'text-gray-600'}`} />
-                      <span className={`text-sm ${isDarkTheme ? 'text-white' : 'text-black'}`}>
-                        {userProfile.user_name || 'Not set'}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Mail className={`w-4 h-4 ${isDarkTheme ? 'text-gray-400' : 'text-gray-600'}`} />
-                      <span className={`text-sm ${isDarkTheme ? 'text-gray-300' : 'text-gray-600'}`}>
-                        {userProfile.email}
-                      </span>
-                    </div>
-                    {userProfile.phone_number && (
-                      <div className="flex items-center gap-2">
-                        <Phone className={`w-4 h-4 ${isDarkTheme ? 'text-gray-400' : 'text-gray-600'}`} />
-                        <span className={`text-sm ${isDarkTheme ? 'text-gray-300' : 'text-gray-600'}`}>
-                          {userProfile.phone_number}
-                        </span>
-                      </div>
-                    )}
-                    {userProfile.profile?.bio && (
-                      <div className="pt-2">
-                        <p className={`text-xs ${isDarkTheme ? 'text-gray-300' : 'text-gray-600'}`}>
-                          {userProfile.profile.bio}
+        <div className="max-w-7xl mx-auto px-6 pb-16">
+          {/* Stat tiles */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {statTiles.map((t, i) => (
+              <motion.div
+                key={t.label}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: i * 0.05 }}
+                className="ag-card rounded-2xl p-5"
+              >
+                <div className="flex items-center justify-between">
+                  <span className={`text-sm ${light ? 'text-gray-500' : 'text-gray-400'}`}>{t.label}</span>
+                  <t.icon className={`h-5 w-5 ${t.tint}`} />
+                </div>
+                <div className={`mt-3 text-2xl font-bold ${light ? 'text-gray-900' : 'text-white'}`}>{t.value}</div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="mt-6 grid lg:grid-cols-3 gap-6">
+            {/* Recent contracts */}
+            <div className="lg:col-span-2 ag-card rounded-2xl p-6">
+              <div className="flex items-center justify-between mb-5">
+                <h2 className={`text-lg font-semibold ${light ? 'text-gray-900' : 'text-white'}`}>Recent contracts</h2>
+                <Link href="/contract" className={`text-sm inline-flex items-center gap-1 ${light ? 'text-cyan-600 hover:text-cyan-700' : 'text-cyan-400 hover:text-cyan-300'}`}>
+                  View all <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+
+              {contracts.length === 0 ? (
+                <div className={`text-center py-12 ${light ? 'text-gray-500' : 'text-gray-400'}`}>
+                  <FileText className="h-10 w-10 mx-auto mb-3 opacity-40" />
+                  <p className="mb-4">No contracts yet.</p>
+                  <Button onClick={() => router.push('/gigs')} className="bg-gradient-to-r from-cyan-400 to-cyan-500 text-white hover:from-cyan-500 hover:to-cyan-600">
+                    Find work
+                  </Button>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {contracts.slice(0, 5).map((c) => (
+                    <Link
+                      key={c.uuid}
+                      href={`/contract/${c.uuid}`}
+                      className={`flex items-center justify-between gap-4 rounded-xl p-4 border transition-colors ${
+                        light ? 'border-gray-100 hover:border-cyan-200 hover:bg-cyan-50/40' : 'border-white/5 hover:border-cyan-400/30 hover:bg-white/5'
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <p className={`font-medium truncate ${light ? 'text-gray-900' : 'text-white'}`}>{c.title || 'Untitled contract'}</p>
+                        <p className={`text-xs mt-0.5 ${light ? 'text-gray-500' : 'text-gray-400'}`}>
+                          {c.total_amount != null ? formatCurrency(c.total_amount, c.currency) : ''}
+                          {c.delivery_date ? ` · due ${new Date(c.delivery_date).toLocaleDateString()}` : ''}
                         </p>
                       </div>
-                    )}
-                    {userProfile.profile?.skills && userProfile.profile.skills.length > 0 && (
-                      <div className="pt-2">
-                        <div className="flex flex-wrap gap-1">
-                          {userProfile.profile.skills.map((skill: string, index: number) => (
-                            <span
-                              key={index}
-                              className={`text-xs px-2 py-1 rounded-full ${isDarkTheme ? 'bg-cyan-500/20 text-cyan-400' : 'bg-cyan-100 text-cyan-700'}`}
-                            >
-                              {skill}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                    {userProfile.profile?.hourly_rate && (
-                      <div className="pt-2">
-                        <span className={`text-sm font-medium ${isDarkTheme ? 'text-cyan-400' : 'text-cyan-600'}`}>
-                          ${userProfile.profile.hourly_rate}/hr
-                        </span>
-                      </div>
-                    )}
-                  </div>
+                      <span className={`shrink-0 px-3 py-1 rounded-full text-xs font-semibold ${statusColor(c.status)}`}>
+                        {formatStatus(c.status)}
+                      </span>
+                    </Link>
+                  ))}
                 </div>
               )}
+            </div>
 
-              {/* Contract Selector Card */}
-              <div className={`${isDarkTheme ? 'bg-neutral-900 border border-gray-600' : 'bg-white border border-gray-200'} rounded-2xl p-6 transition-transform duration-200 hover:scale-105 hover:shadow-2xl`}>
-                <h3 className={`text-lg font-semibold ${isDarkTheme ? 'text-white' : 'text-black'} mb-4 flex items-center gap-2`}>
-                  <Target className={`w-5 h-5 ${isDarkTheme ? 'text-white' : 'text-black'}`} />
-                  Active Contracts
-                </h3>
+            {/* Side column */}
+            <div className="space-y-6">
+              {/* Profile */}
+              <div className="ag-card rounded-2xl p-6">
+                <div className="flex items-center gap-3">
+                  <div className={`h-12 w-12 rounded-full flex items-center justify-center text-lg font-bold ${light ? 'bg-cyan-50 text-cyan-600' : 'bg-cyan-500/10 text-cyan-400'}`}>
+                    {displayName?.[0]?.toUpperCase() || 'U'}
+                  </div>
+                  <div className="min-w-0">
+                    <p className={`font-semibold truncate ${light ? 'text-gray-900' : 'text-white'}`}>{displayName}</p>
+                    <p className={`text-xs truncate ${light ? 'text-gray-500' : 'text-gray-400'}`}>{profile?.email || user?.email}</p>
+                  </div>
+                </div>
+                {profile?.profile?.hourly_rate ? (
+                  <div className={`mt-4 inline-flex items-center gap-1 text-sm font-medium ${light ? 'text-cyan-600' : 'text-cyan-400'}`}>
+                    <TrendingUp className="h-4 w-4" /> ${profile.profile.hourly_rate}/hr
+                  </div>
+                ) : null}
+                {skills.length > 0 && (
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {skills.slice(0, 6).map((s, i) => (
+                      <span key={i} className={`text-xs px-2 py-1 rounded-full ${light ? 'bg-cyan-50 text-cyan-700' : 'bg-cyan-500/10 text-cyan-300'}`}>{s}</span>
+                    ))}
+                  </div>
+                )}
+                <Link href="/profile" className={`mt-5 inline-flex items-center gap-1 text-sm ${light ? 'text-gray-600 hover:text-cyan-600' : 'text-gray-400 hover:text-cyan-400'}`}>
+                  Edit profile <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+
+              {/* Activity */}
+              <div className="ag-card rounded-2xl p-6">
+                <h3 className={`text-sm font-semibold mb-4 ${light ? 'text-gray-900' : 'text-white'}`}>Your activity</h3>
                 <div className="space-y-3">
-                  {contracts.map((contract, index) => (
-                    <div
-                      key={contract.id}
-                      onClick={() => setActiveContract(index)}
-                      className={cn(
-                        'p-4 rounded-xl cursor-pointer transition-all duration-300 border hover:scale-105 hover:shadow-lg',
-                        activeContract === index
-                          ? `${isDarkTheme ? 'bg-white text-black border-white shadow-md' : 'bg-gray-200 text-black border-gray-200 shadow-md'}` // Updated active state for light mode
-                          : `${isDarkTheme ? 'bg-neutral-800 hover:bg-gray-800 text-white hover:text-white border-gray-600' : 'bg-white text-black hover:bg-gray-200 hover:text-black border-gray-200'}` // Updated hover for light mode & dark mode
-                      )}
-                    >
-                      <div className="flex items-center justify-between">
-                        <div className="flex-1">
-                          <h4 className={`font-medium text-sm truncate ${activeContract === index ? (isDarkTheme ? 'text-black' : 'text-black') : (isDarkTheme ? 'text-white' : 'text-black')}`}>{contract.title}</h4>
-                          <p className={`text-xs mt-1 ${activeContract === index ? (isDarkTheme ? 'text-gray-700' : 'text-gray-600') : (isDarkTheme ? 'text-gray-300' : 'text-gray-600')}`}>{contract.client}</p>
-                        </div>
-                        <div className="text-right">
-                          <div className={cn(
-                            'text-xs px-2 py-1 rounded-full font-semibold',
-                            contract.priority === 'high' ? 'bg-red-500/10 text-red-400' :
-                            contract.priority === 'medium' ? 'bg-yellow-500/10 text-yellow-400' :
-                            'bg-green-500/10 text-green-400'
-                          )}>
-                            {contract.progress}%
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                  {activity.map((a) => (
+                    <Link key={a.label} href={a.href} className="flex items-center justify-between group">
+                      <span className={`inline-flex items-center gap-2 text-sm ${light ? 'text-gray-600' : 'text-gray-400'}`}>
+                        <a.icon className="h-4 w-4" /> {a.label}
+                      </span>
+                      <span className={`font-semibold ${light ? 'text-gray-900' : 'text-white'}`}>
+                        {a.value ?? '—'}
+                      </span>
+                    </Link>
                   ))}
                 </div>
               </div>
-              {/* Quick Stats Cards */}
-              <div className="grid grid-cols-2 gap-4">
-                <div className={`${isDarkTheme ? 'bg-neutral-900 border border-gray-600' : 'bg-white border border-gray-200'} rounded-2xl p-4 transition-transform duration-200 hover:scale-105 hover:shadow-lg`}>
-                  <div className="flex items-center gap-2 mb-2">
-                    <Award className={`w-5 h-5 ${isDarkTheme ? 'text-white' : 'text-black'}`} />
-                    <span className={`text-sm ${isDarkTheme ? 'text-white' : 'text-black'}`}>Total Earned</span>
-                  </div>
-                  <AnimatedCounter value={28465} prefix="$" />
-                </div>
-                <div className={`${isDarkTheme ? 'bg-neutral-900 border border-gray-600' : 'bg-white border border-gray-200'} rounded-2xl p-4 transition-transform duration-200 hover:scale-105 hover:shadow-lg`}>
-                  <div className="flex items-center gap-2 mb-2">
-                    <Activity className={`w-5 h-5 ${isDarkTheme ? 'text-white' : 'text-black'}`} />
-                    <span className={`text-sm ${isDarkTheme ? 'text-white' : 'text-black'}`}>Projects</span>
-                  </div>
-                  <AnimatedCounter value={12} />
-                </div>
-              </div>
-            </div>
-
-            {/* Center Column: Main Contract Details */}
-            <div className="md:col-span-2 flex flex-col gap-8">
-              {/* Current Contract Header and Status */}
-              <div className={`${isDarkTheme ? 'bg-neutral-900 border border-gray-600' : 'bg-white border border-gray-200'} rounded-2xl p-6 transition-transform duration-200 hover:scale-105 hover:shadow-2xl`}>
-                <div className="flex items-center justify-between mb-6">
-                  <div>
-                    <h2 className={`text-2xl font-bold ${isDarkTheme ? 'text-white' : 'text-black'} mb-2`}>{currentContract.title}</h2>
-                    <p className={`${isDarkTheme ? 'text-white' : 'text-gray-700'}`}>Client: {currentContract.client}</p>
-                  </div>
-                  <div className={cn(
-                    'px-4 py-2 rounded-full text-sm font-semibold',
-                    currentContract.status === 'In Progress'
-                      ? `${isDarkTheme ? 'bg-white text-black' : 'bg-black text-white'}`
-                      : 'bg-green-500/10 text-green-400'
-                  )}>
-                    {currentContract.status}
-                  </div>
-                </div>
-                {/* Progress Section (Ring and Timer) */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  {/* Progress Ring Display */}
-                  <div className="flex flex-col items-center justify-center">
-                    <ProgressRing progress={currentContract.progress} size={140} />
-                    <h3 className={`text-lg font-semibold mt-4 mb-2 ${isDarkTheme ? 'text-white' : 'text-black'}`}>Overall Progress</h3>
-                    <p className={`text-sm ${isDarkTheme ? 'text-white' : 'text-gray-700'}`}>
-                      {currentContract.tasks.completed} of {currentContract.tasks.total} tasks completed
-                    </p>
-                  </div>
-                  {/* Deadline Timer Display and Controls */}
-                  <div className="flex flex-col justify-center">
-                    <div className="text-center mb-6">
-                      <h3 className={`text-lg font-semibold mb-2 flex items-center justify-center gap-2 ${isDarkTheme ? 'text-white' : 'text-black'}`}>
-                        <Clock className={`w-5 h-5 ${isDarkTheme ? 'text-white' : 'text-black'}`} />
-                        Time Remaining
-                      </h3>
-                      <div className="grid grid-cols-4 gap-2 text-center">
-                        {Object.entries(timeLeft).map(([unit, value]) => (
-                          <div key={unit} className={`${isDarkTheme ? 'bg-black border border-white' : 'bg-white border border-gray-200'} rounded-lg p-3 transition-transform duration-150 hover:scale-105 hover:shadow-md`}>
-                            <div className={`text-2xl font-bold ${isDarkTheme ? 'text-white' : 'text-black'}`}>{value}</div>
-                            <div className={`text-xs ${isDarkTheme ? 'text-white' : 'text-black'} uppercase`}>{unit}</div>
-                          </div>
-                        ))}
-                      </div>
-                      <button onClick={() => setIsTimerRunning(!isTimerRunning)} className={`flex justify-center items-center gap-2 mt-4 px-6 py-2 rounded-md border-1 border-gray-200 ${isDarkTheme ? 'bg-cyan-400 text-white border border-white' : 'bg-cyan-400 text-white border border-black'} transition-transform duration-200 hover:scale-105 hover:shadow-md`}>
-                        {isTimerRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-                        {isTimerRunning ? 'Pause Timer' : 'Start Timer'}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              {/* Financial Overview Cards */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className={`${isDarkTheme ? 'bg-neutral-900 border border-gray-600' : 'bg-white border border-gray-200'} rounded-2xl p-6 transition-transform duration-200 hover:scale-105 hover:shadow-lg`}>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-2">
-                      <DollarSign className={`w-6 h-6 ${isDarkTheme ? 'text-white' : 'text-black'}`} />
-                      <span className={`text-sm ${isDarkTheme ? 'text-white' : 'text-black'}`}>Total Budget</span>
-                    </div>
-                    <TrendingUp className={`w-5 h-5 ${isDarkTheme ? 'text-cyan-400' : 'text-cyan-400'}`} />
-                  </div>
-                  <div className={`text-2xl font-bold ${isDarkTheme ? 'text-white' : 'text-black'}`}>
-                    ${currentContract.budget.toLocaleString()}
-                  </div>
-                </div>
-                <div className={`${isDarkTheme ? 'bg-neutral-900 border border-gray-600' : 'bg-white border border-gray-200'} rounded-2xl p-6 transition-transform duration-200 hover:scale-105 hover:shadow-lg`}>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className={`w-6 h-6 ${isDarkTheme ? 'text-white' : 'text-black'}`} />
-                      <span className={`text-sm ${isDarkTheme ? 'text-white' : 'text-black'}`}>Earned</span>
-                    </div>
-                    <Zap className={`w-5 h-5 ${isDarkTheme ? 'text-cyan-400' : 'text-cyan-400'}`} />
-                  </div>
-                  <div className={`text-2xl font-bold ${isDarkTheme ? 'text-white' : 'text-black'}`}>
-                    ${currentContract.earned.toLocaleString()}
-                  </div>
-                </div>
-                <div className={`${isDarkTheme ? 'bg-neutral-900 border border-gray-600' : 'bg-white border border-gray-200'} rounded-2xl p-6 transition-transform duration-200 hover:scale-105 hover:shadow-lg`}>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-2">
-                      <BarChart3 className={`w-6 h-6 ${isDarkTheme ? 'text-white' : 'text-black'}`} />
-                      <span className={`text-sm ${isDarkTheme ? 'text-white' : 'text-black'}`}>Progress</span>
-                    </div>
-                    <TrendingUp className={`w-5 h-5 ${isDarkTheme ? 'text-cyan-400' : 'text-cyan-400'}`} />
-                  </div>
-                  <div className={`text-2xl font-bold ${isDarkTheme ? 'text-white' : 'text-black'}`}>
-                    {Math.round((currentContract.tasks.completed / currentContract.tasks.total) * 100)}%
-                  </div>
-                </div>
-              </div>
-              {/* Task & Budget Progress Bars */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Task Progress Bar */}
-                <div className="transition-transform duration-150 py-3 px-6 rounded-md">
-                  <div className="flex justify-between items-center mb-2">
-                    <span className={`text-sm ${isDarkTheme ? 'text-white' : 'text-black'}`}>Task Completion</span>
-                    <span className={`text-sm font-medium ${isDarkTheme ? 'text-white' : 'text-black'}`}>
-                      {Math.round((currentContract.tasks.completed / currentContract.tasks.total) * 100)}%
-                    </span>
-                  </div>
-                  <div className={`w-full ${isDarkTheme ? 'bg-black border border-white' : 'bg-white border border-gray-200'} rounded-full h-3`}>
-                    <div
-                      className={`h-3 rounded-full ${isDarkTheme ? 'bg-cyan-400' : 'bg-cyan-500'} transition-all`}
-                      style={{ width: `${(currentContract.tasks.completed / currentContract.tasks.total) * 100}%` }}
-                    />
-                  </div>
-                  <p className={`text-xs ${isDarkTheme ? 'text-white' : 'text-black'} mt-2`}>
-                    {currentContract.tasks.completed} tasks completed, {currentContract.tasks.total - currentContract.tasks.completed} remaining
-                  </p>
-                </div>
-                {/* Budget Progress Bar */}
-                <div className="transition-transform duration-150 py-3 px-6 rounded-md">
-                  <div className="flex justify-between items-center mb-2">
-                    <span className={`text-sm ${isDarkTheme ? 'text-white' : 'text-black'}`}>Budget Utilized</span>
-                    <span className={`text-sm font-medium ${isDarkTheme ? 'text-white' : 'text-black'}`}>
-                      {Math.round((currentContract.earned / currentContract.budget) * 100)}%
-                    </span>
-                  </div>
-                  <div className={`w-full ${isDarkTheme ? 'bg-black border border-white' : 'bg-white border border-gray-200'} rounded-full h-3`}>
-                    <div
-                      className={`h-3 rounded-full ${isDarkTheme ? 'bg-cyan-400' : 'bg-cyan-500'} transition-all`}
-                      style={{ width: `${(currentContract.earned / currentContract.budget) * 100}%` }}
-                    />
-                  </div>
-                  <p className={`text-xs ${isDarkTheme ? 'text-white' : 'text-black'} mt-2`}>
-                    ${currentContract.earned.toLocaleString()} earned of ${currentContract.budget.toLocaleString()} budget
-                  </p>
-                </div>
-              </div>
             </div>
           </div>
-        </section>
 
-        {/* Bottom Action Bar */}
-        <section className="py-8 px-6 w-full">
-          <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
-              {/* System Status Indicator */}
-              <div className="flex items-center gap-2 text-sm">
-                <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                <span className={`${isDarkTheme ? 'text-gray-400' : 'text-gray-600'}`}>System Status: Online</span>
-              </div>
-            </div>
-            {/* Action Buttons */}
-            <div className="flex items-center gap-3">
-              <button className={`px-4 py-2 rounded-md border-1 border-gray-200 ${isDarkTheme  ? 'bg-cyan-400 text-white' : 'bg-cyan-400 text-white hover:bg-gray-800'}`}>
-                Export Report
-              </button>
-              <button className={`px-4 py-2 rounded-md border-1 border-gray-200 ${isDarkTheme ? 'bg-cyan-400 text-white' : 'bg-cyan-400 text-white hover:bg-gray-800'}`}>
-                New Contract
-              </button>
-            </div>
+          {/* Quick links */}
+          <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {quickLinks.map((q) => (
+              <Link
+                key={q.label}
+                href={q.href}
+                className="ag-card rounded-2xl p-5 flex items-center gap-3 group"
+              >
+                <div className={`h-10 w-10 rounded-xl flex items-center justify-center ${light ? 'bg-cyan-50 text-cyan-600' : 'bg-cyan-500/10 text-cyan-400'}`}>
+                  <q.icon className="h-5 w-5" />
+                </div>
+                <span className={`font-medium ${light ? 'text-gray-900' : 'text-white'}`}>{q.label}</span>
+                <ArrowRight className={`h-4 w-4 ml-auto transition-transform group-hover:translate-x-1 ${light ? 'text-gray-400' : 'text-gray-500'}`} />
+              </Link>
+            ))}
           </div>
-        </section>
+        </div>
       </div>
     </>
   );
-};
-
-export default FreelancerDashboard;
+}
