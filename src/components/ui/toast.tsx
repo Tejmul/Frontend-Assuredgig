@@ -26,13 +26,13 @@ export function Toast({ message, type = 'info', duration = 3000, onClose }: Toas
   const icons = {
     success: <CheckCircle className="w-5 h-5 text-[#10B981]" />,
     error: <AlertCircle className="w-5 h-5 text-[#EF4444]" />,
-    info: <Info className="w-5 h-5 text-[#6366F1]" />,
+    info: <Info className="w-5 h-5 text-[#06b6d4]" />,
   };
 
   const backgrounds = {
     success: 'bg-[#10B981]/10 border-[#10B981]/20',
     error: 'bg-[#EF4444]/10 border-[#EF4444]/20',
-    info: 'bg-[#6366F1]/10 border-[#6366F1]/20',
+    info: 'bg-[#06b6d4]/10 border-[#06b6d4]/20',
   };
 
   return (

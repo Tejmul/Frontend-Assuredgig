@@ -1,5 +1,5 @@
 'use client';
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import {
     Search,
@@ -10,7 +10,10 @@ import {
     DollarSign,
     Sparkles,
     X,
-    SlidersHorizontal
+    SlidersHorizontal,
+    Loader2,
+    AlertCircle,
+    RefreshCw
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -128,24 +131,25 @@ export default function GigsPage() {
     const navigate = useRouter();
     const {theme, mounted} = useTheme();
 
-    // Fetch gigs from API
-    useEffect(() => {
-        const fetchGigs = async () => {
-            try {
-                setLoading(true);
-                const response = await axiosInstance.get('/client/get-all-gigs/');
-                // Gigs loaded successfully
-                setGigs(response.data.gigs || []);
-            } catch (err: any) {
-                console.error('Failed to fetch gigs:', err);
-                setError(err.response?.data?.error || 'Failed to load gigs');
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchGigs();
+    // Fetch gigs from API (retryable)
+    const fetchGigs = useCallback(async () => {
+        try {
+            setError('');
+            setLoading(true);
+            const response = await axiosInstance.get('/client/get-all-gigs/');
+            setGigs(response.data.gigs || []);
+        } catch (err: any) {
+            const msg = err.response?.data?.error
+                || (!err.response ? 'Network issue — couldn’t reach the server. Please try again.' : 'Failed to load gigs');
+            setError(msg);
+        } finally {
+            setLoading(false);
+        }
     }, []);
+
+    useEffect(() => {
+        fetchGigs();
+    }, [fetchGigs]);
 
     // Filter gigs based on search and filters
     const filteredGigs = useMemo(() => {
@@ -244,9 +248,10 @@ export default function GigsPage() {
         return (
             <>
                 <Navbar />
-                <div className={`min-h-screen w-full ${theme === 'light' ? 'bg-gray-100' : 'bg-black'} flex items-center justify-center`}>
-                    <div className={`text-lg ${theme === 'light' ? 'text-black' : 'text-white'}`}>
-                        Loading gigs...
+                <div className={`min-h-screen w-full ${theme === 'light' ? 'bg-gray-100' : 'bg-black'} flex flex-col items-center justify-center gap-3`}>
+                    <Loader2 className={`h-8 w-8 animate-spin ${theme === 'light' ? 'text-cyan-600' : 'text-cyan-400'}`} />
+                    <div className={`text-sm ${theme === 'light' ? 'text-gray-500' : 'text-gray-400'}`}>
+                        Loading gigs…
                     </div>
                 </div>
             </>
@@ -258,9 +263,19 @@ export default function GigsPage() {
         return (
             <>
                 <Navbar />
-                <div className={`min-h-screen w-full ${theme === 'light' ? 'bg-gray-100' : 'bg-black'} flex items-center justify-center`}>
-                    <div className={`text-lg ${theme === 'light' ? 'text-red-600' : 'text-red-400'}`}>
-                        {error}
+                <div className={`min-h-screen w-full ${theme === 'light' ? 'bg-gray-100' : 'bg-black'} flex items-center justify-center px-4`}>
+                    <div className="ag-card rounded-2xl p-8 max-w-md w-full text-center">
+                        <div className={`mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl ${theme === 'light' ? 'bg-red-50' : 'bg-red-500/10'}`}>
+                            <AlertCircle className={theme === 'light' ? 'h-6 w-6 text-red-500' : 'h-6 w-6 text-red-400'} />
+                        </div>
+                        <h3 className={`text-lg font-semibold ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}>Couldn’t load gigs</h3>
+                        <p className={`mt-2 text-sm ${theme === 'light' ? 'text-gray-600' : 'text-gray-400'}`}>{error}</p>
+                        <Button
+                            onClick={() => fetchGigs()}
+                            className="mt-6 bg-gradient-to-r from-cyan-400 to-cyan-500 text-white hover:from-cyan-500 hover:to-cyan-600"
+                        >
+                            <RefreshCw className="h-4 w-4 mr-2" /> Try again
+                        </Button>
                     </div>
                 </div>
             </>
@@ -705,8 +720,10 @@ export default function GigsPage() {
                                     >
                                         <div className="overflow-hidden rounded-xl mb-4 border border-gray-200 dark:border-gray-500">
                                             <img
-                                                src="https://images.unsplash.com/photo-1672307974995-cd253f7f7eeb?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                                                src="https://images.unsplash.com/photo-1672307974995-cd253f7f7eeb?q=70&w=800&auto=format&fit=crop"
                                                 alt={gig.title}
+                                                loading="lazy"
+                                                decoding="async"
                                                 className="w-full h-40 object-cover transition-transform duration-300 hover:scale-110"
                                             />
                                         </div>

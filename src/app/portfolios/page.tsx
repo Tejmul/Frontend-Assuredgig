@@ -13,7 +13,10 @@ import {
     SlidersHorizontal,
     Star,
     Users,
-    Eye
+    Eye,
+    Loader2,
+    AlertCircle,
+    RefreshCw
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -167,23 +170,25 @@ export default function PortfoliosPage() {
     const navigate = useRouter();
     const {theme, mounted} = useTheme();
 
-    // Fetch portfolios from API
-    useEffect(() => {
-        const fetchPortfolios = async () => {
-            try {
-                setLoading(true);
-                const response = await axiosInstance.get('/portfolio/');
-                setPortfolios(response.data.results?.portfolios || []);
-            } catch (err: any) {
-                console.error('Failed to fetch portfolios:', err);
-                setError(err.response?.data?.error || 'Failed to load portfolios');
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchPortfolios();
+    // Fetch portfolios from API (retryable)
+    const fetchPortfolios = useCallback(async () => {
+        try {
+            setError('');
+            setLoading(true);
+            const response = await axiosInstance.get('/portfolio/');
+            setPortfolios(response.data.results?.portfolios || []);
+        } catch (err: any) {
+            const msg = err.response?.data?.error
+                || (!err.response ? 'Network issue — couldn’t reach the server. Please try again.' : 'Failed to load portfolios');
+            setError(msg);
+        } finally {
+            setLoading(false);
+        }
     }, []);
+
+    useEffect(() => {
+        fetchPortfolios();
+    }, [fetchPortfolios]);
 
     // Filter portfolios based on search and filters
     const filteredPortfolios = useMemo(() => {
@@ -280,9 +285,10 @@ export default function PortfoliosPage() {
         return (
             <>
                 <Navbar />
-                <div className={`min-h-screen w-full ${theme === 'light' ? 'bg-gray-100' : 'bg-black'} flex items-center justify-center`}>
-                    <div className={`text-lg ${theme === 'light' ? 'text-black' : 'text-white'}`}>
-                        Loading portfolios...
+                <div className={`min-h-screen w-full ${theme === 'light' ? 'bg-gray-100' : 'bg-black'} flex flex-col items-center justify-center gap-3`}>
+                    <Loader2 className={`h-8 w-8 animate-spin ${theme === 'light' ? 'text-cyan-600' : 'text-cyan-400'}`} />
+                    <div className={`text-sm ${theme === 'light' ? 'text-gray-500' : 'text-gray-400'}`}>
+                        Loading portfolios…
                     </div>
                 </div>
             </>
@@ -294,9 +300,19 @@ export default function PortfoliosPage() {
         return (
             <>
                 <Navbar />
-                <div className={`min-h-screen w-full ${theme === 'light' ? 'bg-gray-100' : 'bg-black'} flex items-center justify-center`}>
-                    <div className={`text-lg ${theme === 'light' ? 'text-red-600' : 'text-red-400'}`}>
-                        {error}
+                <div className={`min-h-screen w-full ${theme === 'light' ? 'bg-gray-100' : 'bg-black'} flex items-center justify-center px-4`}>
+                    <div className="ag-card rounded-2xl p-8 max-w-md w-full text-center">
+                        <div className={`mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl ${theme === 'light' ? 'bg-red-50' : 'bg-red-500/10'}`}>
+                            <AlertCircle className={theme === 'light' ? 'h-6 w-6 text-red-500' : 'h-6 w-6 text-red-400'} />
+                        </div>
+                        <h3 className={`text-lg font-semibold ${theme === 'light' ? 'text-gray-900' : 'text-white'}`}>Couldn’t load portfolios</h3>
+                        <p className={`mt-2 text-sm ${theme === 'light' ? 'text-gray-600' : 'text-gray-400'}`}>{error}</p>
+                        <Button
+                            onClick={() => fetchPortfolios()}
+                            className="mt-6 bg-gradient-to-r from-cyan-400 to-cyan-500 text-white hover:from-cyan-500 hover:to-cyan-600"
+                        >
+                            <RefreshCw className="h-4 w-4 mr-2" /> Try again
+                        </Button>
                     </div>
                 </div>
             </>

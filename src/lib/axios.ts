@@ -7,7 +7,11 @@ const API_BASE_URL =
 const axiosInstance = axios.create({
   baseURL: API_BASE_URL,
   headers: { 'Content-Type': 'application/json' },
+  // Fail fast instead of hanging on a cold serverless function.
+  timeout: 30000,
 });
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 let isRefreshing = false;
 let failedQueue: Array<{
@@ -59,6 +63,19 @@ axiosInstance.interceptors.response.use(
   (response) => response,
   async (error) => {
     const originalRequest = error.config;
+
+    // Transient network / timeout errors (no response received): retry once
+    // with a short backoff. Covers Vercel cold-starts and dropped connections.
+    const isTransient =
+      !error.response &&
+      (error.code === 'ECONNABORTED' ||
+        error.code === 'ERR_NETWORK' ||
+        error.message === 'Network Error');
+    if (isTransient && originalRequest && !originalRequest._netRetry) {
+      originalRequest._netRetry = true;
+      await sleep(800);
+      return axiosInstance(originalRequest);
+    }
 
     if (error.response?.status === 401 && !originalRequest._retry) {
       if (isRefreshing) {

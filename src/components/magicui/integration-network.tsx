@@ -7,8 +7,8 @@ const nodes = [
   { id: 2, x: 160, y: 110, r: 24, label: "W", color: "#25D366" },
   { id: 3, x: 240, y: 60, r: 20, label: "M", color: "#006AFF" },
   { id: 4, x: 320, y: 110, r: 28, label: "N", color: "#1a1a2e" }, // hub
-  { id: 5, x: 420, y: 60, r: 20, label: "A", color: "#6366f1" },
-  { id: 6, x: 400, y: 160, r: 16, label: "S", color: "#8b5cf6" },
+  { id: 5, x: 420, y: 60, r: 20, label: "A", color: "#06b6d4" },
+  { id: 6, x: 400, y: 160, r: 16, label: "S", color: "#22d3ee" },
   { id: 7, x: 320, y: 200, r: 16, label: "F", color: "#f59e0b" },
   { id: 8, x: 240, y: 160, r: 18, label: "L", color: "#ec4899" },
   { id: 9, x: 160, y: 200, r: 16, label: "E", color: "#06b6d4" },

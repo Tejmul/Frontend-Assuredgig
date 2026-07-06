@@ -886,7 +886,7 @@ export default function ContractDetailPage() {
                       <Button
                         onClick={() => navigate.push(`/contract/${contractId}/draft/view`)}
                         variant="secondary"
-                        className={`text-sm whitespace-nowrap ${theme === 'light' ? 'bg-purple-50 border-purple-200 text-purple-700 hover:bg-purple-100' : 'bg-purple-900/20 border-purple-600 text-purple-400 hover:bg-purple-900/30'}`}
+                        className={`text-sm whitespace-nowrap ${theme === 'light' ? 'bg-cyan-50 border-cyan-200 text-cyan-700 hover:bg-cyan-100' : 'bg-cyan-900/20 border-cyan-600 text-cyan-400 hover:bg-cyan-900/30'}`}
                       >
                         <FileText className="w-4 h-4 mr-2" />
                         <span className="hidden sm:inline">View Draft</span>

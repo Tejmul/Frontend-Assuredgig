@@ -17,7 +17,7 @@ export function Loading({ size = 'md', className }: LoadingProps) {
   return (
     <div className={`flex items-center justify-center ${className}`}>
       <motion.div
-        className={`${sizeClasses[size]} rounded-full border-2 border-[#6366F1] border-t-transparent`}
+        className={`${sizeClasses[size]} rounded-full border-2 border-[#06b6d4] border-t-transparent`}
         animate={{ rotate: 360 }}
         transition={{
           duration: 1,

@@ -68,10 +68,10 @@ export default function AnimatedListDemo({ className }: AnimatedListDemoProps) {
         accent: theme === 'dark' ? 'bg-green-600' : 'bg-green-500'
       },
       purple: {
-        bg: theme === 'dark' ? 'bg-purple-900/30' : 'bg-purple-50',
-        border: 'border-purple-200',
-        icon: 'text-purple-600',
-        accent: theme === 'dark' ? 'bg-purple-600' : 'bg-purple-500'
+        bg: theme === 'dark' ? 'bg-cyan-900/30' : 'bg-cyan-50',
+        border: 'border-cyan-200',
+        icon: 'text-cyan-600',
+        accent: theme === 'dark' ? 'bg-cyan-600' : 'bg-cyan-500'
       },
       emerald: {
         bg: theme === 'dark' ? 'bg-emerald-900/30' : 'bg-emerald-50',

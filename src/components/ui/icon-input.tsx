@@ -30,7 +30,7 @@ const IconInput = forwardRef<HTMLInputElement, IconInputProps>(
               'bg-[#141618] border border-[#2D3139] rounded-lg text-[#F8F9FA] placeholder-[#6B7280]': theme === 'dark',
               'bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400': theme === 'light',
             },
-            'focus:outline-none focus:ring-2 focus:ring-[#6366F1] focus:border-transparent transition-all duration-200',
+            'focus:outline-none focus:ring-2 focus:ring-[#06b6d4] focus:border-transparent transition-all duration-200',
             error && 'border-[#EF4444] focus:ring-[#EF4444]',
             className
           )}

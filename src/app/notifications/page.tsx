@@ -26,9 +26,9 @@ export default function NotificationsPage() {
         <ul className="space-y-6">
           {notifications.map((notif) => (
             <li key={notif.id} className="bg-[#23272e] rounded-xl p-6 flex flex-col gap-2">
-              <span className="text-lg font-semibold text-indigo-400">{notif.title}</span>
+              <span className="text-lg font-semibold text-cyan-400">{notif.title}</span>
               <span className="text-gray-300">{notif.message}</span>
-              <a href={notif.link} className="text-indigo-400 hover:underline mt-2">View Gig</a>
+              <a href={notif.link} className="text-cyan-400 hover:underline mt-2">View Gig</a>
               <span className="text-xs text-gray-500 mt-1">{notif.time}</span>
             </li>
           ))}

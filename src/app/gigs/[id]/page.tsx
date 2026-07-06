@@ -86,7 +86,7 @@ export default function GigDetailsPage() {
         
         <p className="text-gray-400 mb-4">{gig.description}</p>
         <div className="mb-4">
-          <span className="text-indigo-400 font-semibold">Skills:</span>
+          <span className="text-cyan-400 font-semibold">Skills:</span>
           <span className="ml-2 text-gray-300">
             {renderSkills(gig.skills_required)}
           </span>
@@ -97,7 +97,7 @@ export default function GigDetailsPage() {
           <span className="text-gray-400">Location: <span className="text-white">{gig.location || 'Remote'}</span></span>
           <span className="text-gray-400">Duration: <span className="text-white">{gig.duration || 'Not specified'}</span></span>
         </div>
-        <Button onClick={handleApply} className="w-full bg-gradient-to-r from-indigo-500 to-violet-500 text-white mt-6">Apply for this Gig</Button>
+        <Button onClick={handleApply} className="w-full bg-gradient-to-r from-cyan-500 to-cyan-600 text-white mt-6">Apply for this Gig</Button>
       </div>
     </div>
     </>

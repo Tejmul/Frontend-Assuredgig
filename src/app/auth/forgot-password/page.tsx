@@ -136,7 +136,7 @@ export default function ForgotPasswordPage() {
         whileTap={{ scale: 0.98 }}
         type="submit"
         disabled={loading}
-        className="w-full bg-[#6366F1] text-white py-3 rounded-lg font-medium hover:bg-[#4F46E5] transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+        className="w-full bg-[#06b6d4] text-white py-3 rounded-lg font-medium hover:bg-[#0891b2] transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
       >
         {loading ? (
           <div className="flex items-center">
@@ -198,7 +198,7 @@ export default function ForgotPasswordPage() {
         whileTap={{ scale: 0.98 }}
         type="submit"
         disabled={loading}
-        className="w-full bg-[#6366F1] text-white py-3 rounded-lg font-medium hover:bg-[#4F46E5] transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+        className="w-full bg-[#06b6d4] text-white py-3 rounded-lg font-medium hover:bg-[#0891b2] transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
       >
         {loading ? (
           <div className="flex items-center">
@@ -270,7 +270,7 @@ export default function ForgotPasswordPage() {
         whileTap={{ scale: 0.98 }}
         type="submit"
         disabled={loading}
-        className="w-full bg-[#6366F1] text-white py-3 rounded-lg font-medium hover:bg-[#4F46E5] transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+        className="w-full bg-[#06b6d4] text-white py-3 rounded-lg font-medium hover:bg-[#0891b2] transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
       >
         {loading ? (
           <div className="flex items-center">
@@ -361,7 +361,7 @@ export default function ForgotPasswordPage() {
             Remember your password?
             <Link 
               href="/auth/login" 
-              className="text-[#6366F1] hover:text-[#4F46E5] font-medium transition-colors"
+              className="text-[#06b6d4] hover:text-[#0891b2] font-medium transition-colors"
             >
               Sign in
             </Link>

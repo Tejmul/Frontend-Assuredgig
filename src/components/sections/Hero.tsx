@@ -44,7 +44,7 @@ export default function Hero() {
       <div className="flex flex-1 items-center justify-center w-full pb-12">
         <main className="w-full max-w-7xl px-4 flex flex-col items-center justify-center text-center">
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className={theme === "light"
@@ -54,7 +54,7 @@ export default function Hero() {
             The Future of <span className={theme === 'dark' ? 'text-cyan-400' : 'text-cyan-500'}>Freelancing</span>
           </motion.h1>
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
             className={theme === "light"

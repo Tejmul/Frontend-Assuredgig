@@ -20,7 +20,7 @@ export default function ScheduleMeetingPage() {
           />
           <Input placeholder="Time" type="time" className="bg-[#0d1117] border-[#30363d] text-[#f0f6fc]" />
           <Input placeholder="Meeting Link (Zoom/Google Meet)" className="bg-[#0d1117] border-[#30363d] text-[#f0f6fc]" />
-          <Button type="submit" className="w-full bg-gradient-to-r from-indigo-500 to-violet-500 text-white">Schedule</Button>
+          <Button type="submit" className="w-full bg-gradient-to-r from-cyan-500 to-cyan-600 text-white">Schedule</Button>
         </form>
       </div>
     </div>

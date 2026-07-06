@@ -38,7 +38,7 @@ export function Gig3DCard({
 }: Gig3DCardProps) {
   return (
     <CardContainer className="inter-var">
-      <CardBody className="bg-[#18181b] border border-[#232329] relative group/card dark:hover:shadow-2xl dark:hover:shadow-indigo-500/10 w-auto sm:w-[30rem] h-auto rounded-2xl p-6 transition-all">
+      <CardBody className="bg-[#18181b] border border-[#232329] relative group/card dark:hover:shadow-2xl dark:hover:shadow-cyan-500/10 w-auto sm:w-[30rem] h-auto rounded-2xl p-6 transition-all">
         <div className="flex justify-between items-start mb-2">
           <div>
             <CardItem
@@ -131,7 +131,7 @@ export function Gig3DCard({
             translateZ={20}
             translateX={40}
             as="button"
-            className="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-bold shadow-md transition-colors"
+            className="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-600 text-white text-xs font-bold shadow-md transition-colors"
             onClick={onPrimaryAction}
           >
             {primaryActionLabel}
